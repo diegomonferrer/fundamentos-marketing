@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constelaciones del conocimiento · Fundamentos de marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--h:200;--bg:#04050d;--ink:#e9ecff;--muted:#9aa3c7;--glass:rgba(16,20,44,.62);--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;transition:background 1.6s ease;
+ background:radial-gradient(40% 35% at 30% 40%,hsla(var(--h),90%,55%,.20),transparent 70%),
+ radial-gradient(35% 30% at 72% 62%,hsla(calc(var(--h) + 60),90%,55%,.14),transparent 70%),
+ radial-gradient(30% 25% at 55% 20%,hsla(calc(var(--h) - 50),90%,60%,.10),transparent 70%);
+ animation:drift 40s ease-in-out infinite alternate;filter:blur(10px)}
+@keyframes drift{to{transform:translate(3%,-2%) scale(1.06) rotate(2deg)}}
+header{position:fixed;top:0;left:0;right:0;z-index:5;padding:14px 18px 8px;display:flex;align-items:center;gap:14px;
+ background:linear-gradient(to bottom,rgba(4,5,13,.92),rgba(4,5,13,.55) 70%,transparent)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex-shrink:0}
+.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 24px hsla(var(--h),90%,65%,.45);transition:box-shadow 1s}
+.titles h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:.3px;line-height:1.05}
+.titles p{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.hdr-actions{margin-left:auto;display:flex;gap:8px}
+.ibtn{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);
+ height:38px;min-width:38px;padding:0 12px;border-radius:19px;font:500 13px Inter;display:flex;align-items:center;gap:6px;cursor:pointer;transition:.25s}
+.ibtn:hover{border-color:hsla(var(--h),90%,70%,.6);box-shadow:0 0 18px hsla(var(--h),90%,60%,.3)}
+.ibtn.on{background:hsla(var(--h),80%,55%,.3);border-color:hsla(var(--h),90%,70%,.8)}
+.ibtn svg{width:16px;height:16px}
+nav{position:fixed;top:72px;left:0;right:0;z-index:5;overflow-x:auto;scrollbar-width:none;padding:4px 18px 10px}
+nav::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:8px;width:max-content}
+.tab{border:1px solid var(--line);background:rgba(12,15,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--muted);
+ border-radius:22px;padding:7px 14px 7px 8px;font:500 13px Inter;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:.3s}
+.tab b{font-family:'Cormorant Garamond',serif;font-size:15px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+ background:hsla(var(--th),80%,60%,.18);color:hsl(var(--th),90%,78%);border:1px solid hsla(var(--th),90%,70%,.35)}
+.tab.active{color:#fff;border-color:hsla(var(--th),90%,70%,.7);background:hsla(var(--th),70%,40%,.28);box-shadow:0 0 22px hsla(var(--th),90%,60%,.35)}
+.tab.locked{opacity:.55}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#panel{position:fixed;z-index:6;right:18px;top:128px;width:380px;max-height:calc(100% - 150px);overflow:auto;
+ background:linear-gradient(160deg,rgba(22,27,60,.82),rgba(9,11,28,.86));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border:1px solid hsla(var(--h),90%,75%,.28);border-radius:22px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px hsla(var(--h),90%,55%,.15);
+ transform:translateX(calc(100% + 40px));transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+#panel.open{transform:none}
+.p-kind{font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;color:hsl(var(--h),90%,78%);display:flex;align-items:center;gap:8px}
+.p-kind i{width:8px;height:8px;border-radius:50%;background:hsl(var(--h),95%,75%);box-shadow:0 0 10px hsl(var(--h),95%,70%)}
+#panel h2{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.08;font-weight:600;margin:10px 0 6px}
+.p-ref{font-size:12px;color:var(--muted);margin-bottom:14px}
+.p-ref span{border:1px solid var(--line);border-radius:10px;padding:2px 8px;margin-right:6px;background:rgba(255,255,255,.04)}
+.p-desc{font-size:15px;line-height:1.6;color:#d6dbf5;font-weight:300}
+.p-h{margin:18px 0 8px;font-size:10.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid hsla(var(--h),80%,70%,.3);background:hsla(var(--h),80%,60%,.08);color:#e3e8ff;font:400 12.5px Inter;border-radius:14px;padding:5px 10px;cursor:pointer;transition:.2s}
+.chip:hover{background:hsla(var(--h),80%,60%,.25)}
+.p-nav{display:flex;gap:8px;margin-top:18px;align-items:center}
+.p-nav .ibtn{height:34px}
+.p-nav small{margin-left:auto;color:var(--muted);font-size:11.5px}
+#close{position:absolute;top:14px;right:14px;height:32px;min-width:32px;padding:0;justify-content:center}
+#hud{position:fixed;z-index:4;left:18px;bottom:62px;max-width:300px;pointer-events:none;transition:opacity .5s}
+body.po #hud{opacity:0}
+#hud .bl{font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;color:hsl(var(--h),85%,78%)}
+#hud h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1.05;margin:4px 0 6px;text-shadow:0 0 30px hsla(var(--h),90%,60%,.6)}
+#hud p{font-size:13.5px;line-height:1.55;color:#c2c9ea;font-weight:300}
+.prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.bar{width:140px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,hsl(var(--h),90%,65%),hsl(calc(var(--h) + 50),90%,70%));transition:width .6s}
+#zoom{position:fixed;z-index:4;right:18px;bottom:62px;display:flex;flex-direction:column;gap:8px}
+footer{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 18px;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);
+ background:linear-gradient(to top,rgba(4,5,13,.9),transparent)}
+footer a{color:#dfe4ff;text-decoration:none;display:flex;align-items:center;gap:8px}
+footer a:hover{color:#fff}
+footer img{width:24px;height:24px;border-radius:50%}
+footer .r{margin-left:auto}
+#overlay{position:fixed;inset:0;z-index:8;background:rgba(3,4,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;overflow:auto;padding:90px 18px 40px}
+#overlay.open{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.ov-in{max-width:980px;margin:0 auto}
+.ov-top{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+.ov-top input{flex:1;height:46px;border-radius:23px;border:1px solid hsla(var(--h),80%,70%,.35);background:rgba(15,19,42,.8);color:#fff;font:400 15px Inter;padding:0 20px;outline:none}
+.ov-top input:focus{box-shadow:0 0 24px hsla(var(--h),90%,60%,.35)}
+.idx{columns:2 320px;column-gap:28px}
+.idx section{break-inside:avoid;margin-bottom:22px}
+.idx h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:hsl(var(--h),95%,85%);cursor:pointer}
+.idx h4 small{font-family:Inter;font-size:11px;color:var(--muted);margin-left:6px;font-weight:400}
+.idx ul{list-style:none;margin-top:6px}
+.idx li{font-size:13.5px;padding:4px 0 4px 16px;position:relative;color:#cfd5f2;cursor:pointer}
+.idx li:before{content:"✦";position:absolute;left:0;font-size:9px;top:7px;color:hsl(var(--h),90%,72%)}
+.idx li:hover{color:#fff}
+.idx li.seen:after{content:" ·  visto";color:hsl(var(--h),70%,70%);font-size:11px}
+.res{display:grid;gap:8px}
+.res div{padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(15,19,42,.7);cursor:pointer}
+.res div:hover{border-color:hsla(var(--h),80%,70%,.6)}
+.res b{font-weight:500}.res small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+.res em{font-style:normal;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;padding:2px 7px;border-radius:8px;margin-right:6px;background:hsla(var(--th),80%,60%,.2);color:hsl(var(--th),90%,80%)}
+#soon{position:fixed;inset:0;z-index:3;display:none;place-items:center;text-align:center;padding:24px;pointer-events:none}
+#soon.on{display:grid}
+#soon h3{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600}
+#soon p{color:var(--muted);max-width:440px;margin:10px auto 0;line-height:1.6}
+#hint{position:fixed;z-index:4;left:50%;bottom:62px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--glass);border:1px solid var(--line);
+ padding:7px 14px;border-radius:16px;backdrop-filter:blur(10px);transition:opacity 1s;white-space:nowrap}
+@media (max-width:760px){
+ header{padding:12px 14px 6px}.brand img{width:40px;height:40px}.titles h1{font-size:18px}.titles p{font-size:9px;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+ .hdr-actions .lbl{display:none}.ibtn{padding:0 10px}
+ nav{top:62px;padding:4px 14px 8px}
+ #panel{left:10px;right:10px;width:auto;top:auto;bottom:10px;max-height:58%;border-radius:22px;transform:translateY(calc(100% + 30px))}
+ #panel.open{transform:none}
+ #hud{left:14px;right:14px;bottom:54px}#hud h3{font-size:25px}#hud p{display:none}
+ #zoom{display:none}#hint{display:none}
+ footer .r{display:none}
+}
+
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:none;cursor:grab}
+#c.drag{cursor:grabbing}
+#c.hover{cursor:pointer}
+.nebula{opacity:.55}
+#tip{position:fixed;z-index:4;pointer-events:none;font:500 12px Inter;color:#fff;background:rgba(10,12,30,.85);border:1px solid hsla(var(--h),90%,70%,.4);
+ padding:5px 10px;border-radius:10px;transform:translate(-50%,-150%);opacity:0;transition:opacity .2s;white-space:nowrap}
+@media (max-width:760px){.hdr-actions{gap:6px}.hdr-actions .ibtn{height:34px;min-width:34px;padding:0;justify-content:center}.titles h1{font-size:16px}.brand img{width:36px;height:36px}header{gap:10px}}
+#veil{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,3,8,.75));}
+</style>
+</head>
+<body>
+<div class="nebula" id="neb"></div>
+<canvas id="c"></canvas>
+<div id="veil"></div>
+<div id="tip"></div>
+
+<header>
+ <a class="brand" href="https://diegomonferrer.uji.es" target="_blank" rel="noopener" title="diegomonferrer.uji.es">
+  <img src="data:image/png;base64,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" alt="Diego Monferrer Marketing">
+ </a>
+ <div class="titles"><h1>Constelaciones del conocimiento</h1><p>Fundamentos de marketing · Sapientia 74</p></div>
+ <div class="hdr-actions">
+  <button class="ibtn" id="rotBtn" title="Rotación automática"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span class="lbl">Girar</span></button>
+  <button class="ibtn" id="tourBtn" title="Recorrido guiado"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="lbl">Recorrido</span></button>
+  <button class="ibtn" id="idxBtn" title="Índice y buscador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="lbl">Índice</span></button>
+ </div>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+
+<div id="hud"><div class="bl" id="hudBl"></div><h3 id="hudT"></h3><p id="hudP"></p>
+ <div class="prog"><div class="bar"><i id="barI"></i></div><span id="progT"></span></div></div>
+<div id="zoom">
+ <button class="ibtn" id="zin" title="Acercar">+</button><button class="ibtn" id="zout" title="Alejar">−</button>
+ <button class="ibtn" id="zfit" title="Ver toda la constelación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div id="hint">Arrastra para girar el cielo · pellizca o usa la rueda para viajar · toca una estrella</div>
+
+<aside id="panel">
+ <button class="ibtn" id="closeBtn" title="Cerrar">✕</button>
+ <div class="p-kind"><i></i><span id="pKind"></span></div>
+ <h2 id="pTitle"></h2>
+ <div class="p-ref" id="pRef"></div>
+ <div class="p-desc" id="pDesc"></div>
+ <div id="pRel"></div>
+ <div class="p-nav"><button class="ibtn" id="prev">‹ Anterior</button><button class="ibtn" id="next">Siguiente ›</button><small id="pPos"></small></div>
+</aside>
+
+<div id="overlay"><div class="ov-in">
+ <div class="ov-top"><input id="q" placeholder="Busca un concepto en los 8 temas…" autocomplete="off"><button class="ibtn" id="ovClose">✕</button></div>
+ <div id="ovBody"></div>
+</div></div>
+
+<footer>
+ <a href="https://diegomonferrer.uji.es" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt=""><span>Diego Monferrer · <b>diegomonferrer.uji.es</b></span></a>
+ <span class="r">Basado en <i>Fundamentos de marketing</i> (Monferrer, 2013) · Col·lecció Sapientia 74 · UJI</span>
+</footer>
+
+<script>
+const TEMAS = [
+{n:1,title:"El concepto de marketing",short:"Concepto",hue:200,bloque:"Bloque I · Concepto de marketing",
+ core:"Filosofía de negocio centrada en el cliente: identificar necesidades, diseñar ofertas ajustadas a ellas y acercarlas al mercado para proporcionar valor y satisfacción.",
+ secs:[
+ {t:"Ideas preconcebidas",r:"1.1.1",d:"Creencias sociales sobre el marketing que no se ajustan a la realidad del concepto.",c:[
+  ["Marketing ≠ publicidad y ventas","Ventas y publicidad son solo dos de las muchas funciones con las que trabaja el marketing."],
+  ["No crea necesidades","Las necesidades existen de forma latente; el marketing las detecta y diseña la oferta que mejor las satisface."],
+  ["También para pymes","El marketing es útil para cualquier organización: grande o pequeña, de consumo, industrial, de servicios o no lucrativa."]]},
+ {t:"Definiciones de la AMA",r:"1.1.2",d:"Evolución conceptual del marketing a través de las definiciones de la American Marketing Association.",c:[
+  ["AMA 1960","Perspectiva de negocio: flujo de bienes y servicios del fabricante al consumidor. La transacción es el núcleo."],
+  ["AMA 1985","Perspectiva técnica: planificación y ejecución de las 4 P; se incluyen ideas y organizaciones no lucrativas."],
+  ["AMA 2004","Perspectiva relacional: crear, comunicar y entregar valor y gestionar relaciones con los clientes."],
+  ["AMA 2007","Consenso con énfasis ético: ofertas con valor para consumidores, clientes, socios y la sociedad."],
+  ["Kotler y Armstrong (2008)","Proceso social y de gestión por el que individuos y grupos obtienen lo que necesitan intercambiando valor."]]},
+ {t:"Necesidades y oferta",r:"1.1.3",d:"Conceptos de partida: lo que las personas necesitan y cómo se les ofrece.",c:[
+  ["Necesidad","Carencia genérica: física, social o individual."],
+  ["Deseo","Carencia de algo específico que satisface la necesidad."],
+  ["Demanda","Deseo de algo específico unido a la capacidad de adquirirlo."],
+  ["Producto","Propuesta de valor: combinación de bienes, servicios, información, experiencias, lugares, personas…"],
+  ["Mercado e industria","Mercado: compradores reales y potenciales. Industria: conjunto de vendedores."]]},
+ {t:"Valor e intercambio",r:"1.1.3",d:"Cómo elige el consumidor y cómo se construye la relación con él.",c:[
+  ["Expectativas de valor","Diferencia esperada entre beneficios y sacrificios de cada alternativa."],
+  ["Satisfacción","Comparación del valor percibido (PV) con el esperado (EV): insatisfecho, satisfecho o encantado."],
+  ["Intercambio","Proceso de obtener lo que se desea ofreciendo algo a cambio. Exige cinco condiciones."],
+  ["Transacción","Suceso con el que culmina un intercambio exitoso."],
+  ["Relación","Horizonte a largo plazo: la compra es preludio de múltiples intercambios futuros."],
+  ["Gestión de marketing","Planificar y ejecutar las 4 P para crear intercambios que satisfagan objetivos individuales, organizativos y sociales."]]},
+ {t:"Evolución de las orientaciones",r:"1.2",d:"Cinco etapas históricas en el papel del marketing en la empresa.",c:[
+  ["Orientación a la producción","Eficiencia productiva y bajos costes; los productos «se venden solos»."],
+  ["Orientación al producto","Mejorar el producto sin escuchar al cliente: la «miopía del marketing»."],
+  ["Orientación a las ventas","Venta agresiva y promoción a corto plazo con oferta y demanda equilibradas."],
+  ["Orientación al marketing","Satisfacer necesidades mejor que la competencia: mercado, cliente, coordinación y beneficio."],
+  ["Marketing social","Satisfacer al mercado preservando el bienestar de la sociedad a largo plazo."]]},
+ {t:"Transaccional vs relacional",r:"1.2",d:"Dos grandes enfoques: concepción antigua (pasiva) y moderna (activa).",c:[
+  ["Marketing transaccional","Ventas individuales, rentabilidad del producto, cuota de mercado, visión a corto plazo."],
+  ["Marketing relacional","Mantener relaciones, rentabilidad del cliente, fidelidad, costes de cambio, largo plazo."],
+  ["Orientación al mercado","El marketing impregna toda la organización, no solo un departamento."]]},
+ {t:"Ampliaciones del marketing",r:"1.3",d:"Subdisciplinas surgidas al aplicar la filosofía de marketing a cualquier intercambio.",c:[
+  ["Marketing de servicios","Aplicación a ofertas intangibles."],
+  ["Marketing no lucrativo","Organizaciones sin ánimo de lucro, ideas y causas."],
+  ["Marketing ecológico","Respeto al medio ambiente en la oferta y su comunicación."],
+  ["Marketing interno","Los empleados como primer mercado de la empresa."]]}
+ ],
+ links:[["Necesidad","Deseo"],["Deseo","Demanda"],["Intercambio","Transacción"],["Transacción","Relación"],["Expectativas de valor","Satisfacción"],["Marketing social","Marketing relacional"],["Orientación al marketing","Orientación al mercado"],["AMA 2004","Marketing relacional"]]},
+
+{n:2,title:"La planificación comercial: el plan de marketing",short:"Plan de marketing",hue:265,bloque:"Bloque II · Fundamentos básicos",
+ core:"Documento en el que la empresa plasma su planificación comercial: dónde está, adónde quiere ir, cómo llegará, con qué herramientas y cómo lo controlará.",
+ secs:[
+ {t:"Planificación estratégica",r:"2.1",d:"Mantener un ajuste viable entre objetivos y recursos de la empresa y las oportunidades cambiantes del mercado.",c:[
+  ["Análisis","Estudio completo del entorno y de la propia empresa."],
+  ["Planificación","Qué se quiere alcanzar (objetivos) y cómo (estrategias)."],
+  ["Ejecución","Acciones que ponen en marcha la estrategia."],
+  ["Control","Medir resultados, analizar causas y corregir."],
+  ["Niveles de planificación","Corporativo, unidad estratégica de negocio (UEN) y funcional (ej.: Inditex)."]]},
+ {t:"El plan de marketing",r:"2.2",d:"Plan funcional integrado en el plan estratégico que define políticas para alcanzar objetivos y misión.",c:[
+  ["Marketing estratégico","¿Dónde estamos? ¿Adónde queremos ir? ¿Cómo llegaremos?"],
+  ["Marketing operativo","¿Qué herramientas usaremos? ¿Cómo nos aseguraremos? Ejecución y control."],
+  ["Selección del público objetivo","Segmentación, mercado objetivo y posicionamiento (tema 3)."],
+  ["Implementación","Programas, calendario, presupuesto y responsables para las 4 P."]]},
+ {t:"Análisis de situación (DAFO)",r:"2.2.1",d:"Diagnóstico de la situación real de la empresa y de los riesgos y oportunidades del mercado.",c:[
+  ["Análisis externo","Macroentorno (PEST…) y microentorno (competencia, proveedores, distribuidores, clientes)."],
+  ["Oportunidades","Lo que puede dar ventaja competitiva o mejorar la rentabilidad."],
+  ["Amenazas","Fuerzas del entorno que dificultan la estrategia o reducen su efectividad."],
+  ["Análisis interno","Evaluación de las áreas funcionales para detectar puntos fuertes y débiles."],
+  ["Fortalezas","Capacidades, recursos y posiciones que permiten explotar oportunidades."],
+  ["Debilidades","Aspectos que limitan el desarrollo efectivo de la estrategia."]]},
+ {t:"Misión y objetivos",r:"2.2.2",d:"El propósito general de la empresa y las metas concretas del plan.",c:[
+  ["Misión","Declaración formal del propósito: campo de negocio y de clientes. Considera historia, preferencias, entorno, recursos y ventajas."],
+  ["Objetivos de relaciones","Crear, mantener e intensificar relaciones con clientes, proveedores, distribuidores."],
+  ["Objetivos comerciales","Ventas, cuota de mercado y metas de las 4 P."],
+  ["Objetivos económicos","Beneficios, rentabilidad y márgenes."]]},
+ {t:"Estrategias de crecimiento",r:"2.2.3.1",d:"Estrategias que parten de un objetivo de crecimiento en ventas, cuota o beneficio.",c:[
+  ["Penetración","Productos actuales en mercados actuales."],
+  ["Desarrollo de mercado","Productos actuales en nuevos mercados."],
+  ["Desarrollo de producto","Productos nuevos o reformulados en mercados actuales."],
+  ["Diversificación","Productos nuevos en mercados nuevos: relacionada (concéntrica) o no relacionada (pura)."],
+  ["Integración vertical","Hacia atrás (proveedores) o hacia delante (distribuidores)."],
+  ["Integración horizontal","Adquirir o participar en empresas competidoras."]]},
+ {t:"Estrategias competitivas de Kotler",r:"2.2.3.2",d:"Según la posición relativa de la empresa frente a sus competidores.",c:[
+  ["Líder","Posición dominante reconocida; defiende y amplía su ventaja."],
+  ["Retador","Aspira al liderazgo atacando al líder."],
+  ["Seguidor","Cuota reducida; coexistencia pacífica sin atacar al líder."],
+  ["Especialista","Líder en un nicho o segmento concreto."]]},
+ {t:"Ventaja competitiva de Porter",r:"2.2.3.3",d:"Según la fuente de la ventaja y la amplitud del mercado atendido.",c:[
+  ["Liderazgo en costes","Todo el mercado, ventaja por costes bajos."],
+  ["Diferenciación","Todo el mercado, ventaja por un producto distinto y valorado."],
+  ["Enfoque","Un segmento concreto, con costes o diferenciación."]]},
+ {t:"Ejecución y control",r:"2.2.3.4",d:"Marketing operativo: llevar la estrategia a la práctica y comprobar sus resultados.",c:[
+  ["Marketing mix","Decisiones coordinadas de producto, precio, distribución y comunicación."],
+  ["Programación y recursos","Calendario, ámbito y asignación de recursos humanos, materiales y económicos."],
+  ["Medición y corrección","Comparar previsiones con resultados y aplicar acciones correctoras."]]}
+ ],
+ links:[["Análisis","Análisis externo"],["Control","Medición y corrección"],["Oportunidades","Fortalezas"],["Misión","Objetivos comerciales"],["Implementación","Marketing mix"],["Especialista","Enfoque"],["Marketing operativo","Marketing mix"]]},
+
+{n:3,title:"La segmentación de mercados y el posicionamiento",short:"Segmentación",hue:160,bloque:"Bloque II · Fundamentos básicos",
+ core:"Dividir el mercado en grupos homogéneos, elegir a cuáles dirigirse y ganar un lugar diferenciado en la mente de los clientes.",
+ secs:[
+ {t:"Concepto de mercado",r:"3.1.1",d:"Personas con una necesidad, deseo de comprar y capacidad (económica, legal…) de hacerlo.",c:[
+  ["Mercado potencial","Consumidores que muestran interés por un producto."],
+  ["Mercado disponible","Con interés, ingresos y acceso al producto."],
+  ["Mercado disponible cualificado","Además, cumplen los requisitos (legales, etc.) para comprarlo."],
+  ["Mercado objetivo","Parte del disponible cualificado a la que la empresa decide dirigirse."],
+  ["Mercado penetrado","Consumidores que ya han comprado el producto."]]},
+ {t:"Tipologías de mercado",r:"3.1.3",d:"Clasificaciones del mercado según distintos criterios.",c:[
+  ["Según el producto","Consumo (inmediato o duradero), industrial y de servicios."],
+  ["Según el ámbito geográfico","Local, regional, nacional e internacional."],
+  ["Según el comprador","Consumidores u organizaciones (fabricante, intermediario, institucional)."],
+  ["Según la novedad","Primera mano o segunda mano."]]},
+ {t:"Estados de la demanda",r:"3.1.4",d:"Situaciones que la demanda puede presentar y a las que el marketing debe responder.",c:[
+  ["Demanda negativa","Gran parte del mercado rechaza el producto."],
+  ["Demanda latente","Hay deseo, pero ningún producto lo satisface aún."],
+  ["Demanda decreciente","Cae progresivamente."],
+  ["Demanda irregular","Oscilaciones estacionales o temporales."],
+  ["Demanda en exceso","Supera la capacidad de la empresa."],
+  ["Demanda indeseable","Consumo perjudicial para la sociedad."]]},
+ {t:"Segmentación",r:"3.2",d:"Dividir el mercado en grupos homogéneos entre sí y distintos de los demás.",c:[
+  ["Marketing de masas","Oferta única para todos (contrasegmentación)."],
+  ["Marketing segmentado","Ofertas distintas para segmentos distintos."],
+  ["Ventajas","Descubre oportunidades, asigna mejor los recursos, adapta el producto."],
+  ["Requisitos","Medible, rentable, accesible y operativo."]]},
+ {t:"Criterios de segmentación",r:"3.2.5",d:"Variables para formar los segmentos.",c:[
+  ["Geográficos","Región, tamaño de la localidad, clima, idioma."],
+  ["Demográficos","Sexo, edad, educación, ocupación, clase social, familia."],
+  ["Conductuales","Tipo de usuario, intensidad de uso, beneficio buscado, lealtad."],
+  ["Psicográficos","Estilos de vida y personalidad."],
+  ["Mercados industriales","Sector, tamaño, tecnología, criterios de compra, urgencia."]]},
+ {t:"Público objetivo",r:"3.3",d:"Evaluar los segmentos y decidir a cuáles atender.",c:[
+  ["Tamaño y crecimiento","El segmento debe tener volumen y potencial adecuados."],
+  ["Atractivo estructural","Competencia, nuevos entrantes, sustitutivos y poder de compradores y proveedores."],
+  ["Objetivos y recursos","El segmento debe encajar con lo que la empresa quiere y puede hacer."],
+  ["Marketing indiferenciado","Misma oferta para todo el mercado."],
+  ["Marketing concentrado","Un único segmento (especialización de mercado)."],
+  ["Marketing diferenciado","Varios segmentos: especialización de producto, selectiva o cobertura total."]]},
+ {t:"Posicionamiento",r:"3.4",d:"Lugar que el producto ocupa en la mente del cliente frente a la competencia.",c:[
+  ["Atributos clave","Identificar los atributos principales del producto."],
+  ["Mapa de la competencia","Situar a los competidores según esos atributos."],
+  ["Elegir la posición","Por características, beneficios, uso, usuario, frente a la competencia, categoría o calidad/precio."],
+  ["Comunicar la posición","Transmitir de forma coherente el atributo elegido."]]}
+ ],
+ links:[["Mercado potencial","Mercado disponible"],["Mercado disponible","Mercado disponible cualificado"],["Mercado disponible cualificado","Mercado objetivo"],["Mercado objetivo","Mercado penetrado"],["Marketing de masas","Marketing indiferenciado"],["Marketing segmentado","Marketing diferenciado"],["Atributos clave","Mapa de la competencia"],["Mapa de la competencia","Elegir la posición"],["Elegir la posición","Comunicar la posición"],["Requisitos","Atractivo estructural"]]},
+
+{n:4,title:"El comportamiento del consumidor",short:"Consumidor",hue:30,bloque:"Bloque II · Fundamentos básicos",
+ core:"Parte del comportamiento de las personas ligada a la toma de decisiones a lo largo del proceso de adquisición de un producto para satisfacer sus necesidades.",
+ secs:[
+ {t:"Modelo de comportamiento",r:"4.1",d:"Estímulos que entran en la «caja negra» del comprador y producen una respuesta.",c:[
+  ["Características","Complejo, cambia con el ciclo de vida y varía según el producto."],
+  ["Las seis preguntas","¿Quién, qué, por qué, cómo, cuándo y cuánto compra?"],
+  ["Beneficio mutuo","Al consumidor le facilita la compra; a la empresa le permite adaptar su estrategia."]]},
+ {t:"Condicionantes externos",r:"4.2.1",d:"Estímulos que llegan al consumidor desde fuera.",c:[
+  ["Estímulos de marketing","Acciones de la empresa sobre producto, precio, distribución y comunicación."],
+  ["Estímulos del entorno","Fuerzas económicas, tecnológicas, políticas y culturales."]]},
+ {t:"Factores culturales y sociales",r:"4.2.2",d:"Condicionantes internos ligados a la cultura y a los grupos.",c:[
+  ["Cultura","Ideas, valores, normas y comportamientos aprendidos en sociedad."],
+  ["Subcultura","Grupos regionales, religiosos o étnicos con valores propios."],
+  ["Clase social","Divisiones homogéneas y ordenadas con valores e intereses similares."],
+  ["Grupos de referencia","De pertenencia o de aspiración; influyen en actitudes y conducta."],
+  ["Roles y estatus","Papel esperado en cada grupo y consideración social asociada."],
+  ["Roles de compra","Iniciador, influenciador, decisor, comprador y usuario."]]},
+ {t:"Factores personales y psicológicos",r:"4.2.2",d:"Condicionantes internos propios de cada individuo.",c:[
+  ["Perfil sociodemográfico","Edad y ciclo de vida, ocupación y circunstancias económicas."],
+  ["Perfil psicográfico","Estilo de vida y personalidad."],
+  ["Motivación","Necesidades que se convierten en motivos para actuar."],
+  ["Percepción","Forma en que cada persona selecciona e interpreta la información."],
+  ["Aprendizaje","Cambios en la conducta derivados de la experiencia."],
+  ["Creencias y actitudes","Juicios y predisposiciones adquiridos que guían la elección."]]},
+ {t:"Proceso de decisión de compra",r:"4.3",d:"Cinco fases desde que surge la necesidad hasta después de la compra.",c:[
+  ["Reconocimiento de la necesidad","Diferencia entre la situación real y la deseada."],
+  ["Búsqueda de información","Atención intensificada o búsqueda activa en fuentes personales, comerciales, públicas y de experiencia."],
+  ["Evaluación de alternativas","Del conjunto total al conocido, al de consideración y al de elección."],
+  ["Decisión de compra","Marca, establecimiento, momento, cantidad y pago; puede alterarse por otros o por imprevistos."],
+  ["Comportamiento poscompra","Satisfacción o insatisfacción, disonancia cognitiva y boca-oído."]]},
+ {t:"Tipos de comportamiento",r:"4.4",d:"Según el grado de implicación y las diferencias entre marcas.",c:[
+  ["Compra compleja","Alta implicación y grandes diferencias entre marcas."],
+  ["Reductor de disonancia","Alta implicación y pocas diferencias entre marcas."],
+  ["Búsqueda variada","Baja implicación y diferencias significativas."],
+  ["Compra habitual","Baja implicación y pocas diferencias."]]},
+ {t:"Compra organizacional",r:"4.5",d:"Rasgos de la compra de empresas e instituciones.",c:[
+  ["Menos compradores, más grandes","Mercados concentrados y relación cercana con el proveedor."],
+  ["Demanda derivada","Depende de la demanda final y suele ser inelástica."],
+  ["Compra profesional y conjunta","Varias influencias y decisión colegiada."]]}
+ ],
+ links:[["Reconocimiento de la necesidad","Búsqueda de información"],["Búsqueda de información","Evaluación de alternativas"],["Evaluación de alternativas","Decisión de compra"],["Decisión de compra","Comportamiento poscompra"],["Comportamiento poscompra","Reductor de disonancia"],["Grupos de referencia","Roles de compra"],["Motivación","Reconocimiento de la necesidad"],["Percepción","Búsqueda de información"]]},
+
+{n:5,title:"El producto",short:"Producto",hue:340,bloque:"Bloque III · El marketing mix",
+ core:"Propuesta de valor: conjunto de atributos tangibles e intangibles que el consumidor percibe como capaz de satisfacer sus necesidades.",
+ secs:[
+ {t:"Concepto de producto",r:"5.1",d:"Todo lo que puede ofrecerse a un mercado para satisfacer una necesidad.",c:[
+  ["Bienes y servicios","Ofertas tangibles e intangibles."],
+  ["Acontecimientos y experiencias","Espectáculos, eventos y vivencias comercializables."],
+  ["Personas, lugares y empresas","Iconos, territorios y marcas corporativas como producto."]]},
+ {t:"Dimensiones del producto",r:"5.1.1",d:"Niveles concéntricos del producto total.",c:[
+  ["Producto básico","El beneficio esencial que el cliente compra."],
+  ["Producto real","Calidad, diseño, marca, envase y características."],
+  ["Producto aumentado","Servicios y ventajas añadidos: garantía, instalación, financiación…"]]},
+ {t:"Clasificaciones",r:"5.1.2",d:"Tipos de producto según tangibilidad, durabilidad y usuario.",c:[
+  ["Tangibilidad","Continuo de bienes puros a servicios puros."],
+  ["Durabilidad","Bienes duraderos y no duraderos."],
+  ["Bienes industriales","Materias primas, incorporables, instalaciones, equipo y suministros."],
+  ["Bienes de conveniencia","Baratos y de compra frecuente con poco esfuerzo."],
+  ["Bienes comerciales","Se comparan calidad, precio y estilo antes de comprar."],
+  ["Bienes de especialidad","Rasgos únicos por los que se hace un esfuerzo especial."],
+  ["Bienes no buscados","Productos en los que el cliente no piensa comprar."]]},
+ {t:"Decisiones de marca",r:"5.2.1",d:"Nombre, símbolo o combinación que identifica y diferencia la oferta.",c:[
+  ["Nombre y logotipo","Parte pronunciable y parte visual de la marca."],
+  ["Requisitos del nombre","Fácil de leer y recordar, evocador, registrable y aplicable en el exterior."],
+  ["Patrocinio de marca","Del fabricante, privada (distribuidor), autorizada (licencia) o alianza."],
+  ["Estrategia de marca","Extensión de línea, extensión de marca, multimarca o nuevas marcas."]]},
+ {t:"Envase y etiquetado",r:"5.2.2–5.2.3",d:"El contenedor del producto y la información que lo acompaña.",c:[
+  ["Niveles de envase","Primario, secundario y embalaje."],
+  ["Funciones del envase","Proteger, almacenar, atraer, proyectar la marca y facilitar el uso."],
+  ["Etiqueta","Denominación, fabricante, composición, caducidad, contenido, lote y procedencia."]]},
+ {t:"Cartera de productos",r:"5.3",d:"Conjunto de líneas y productos que ofrece la empresa.",c:[
+  ["Amplitud","Número de líneas de productos."],
+  ["Profundidad","Número de productos dentro de cada línea."],
+  ["Longitud y consistencia","Total de productos y su grado de homogeneidad."],
+  ["Alargar la línea","Hacia abajo, hacia arriba o en ambos sentidos."],
+  ["Completar y modernizar","Rellenar huecos de la línea o actualizarla."]]},
+ {t:"Servicios",r:"5.4",d:"Características diferenciales de los servicios.",c:[
+  ["Intangibilidad","No se pueden ver ni probar antes de comprarlos."],
+  ["Inseparabilidad","Se producen y consumen a la vez con su proveedor."],
+  ["Variabilidad","Su calidad depende de quién, cuándo y dónde."],
+  ["Carácter perecedero","No se pueden almacenar."],
+  ["Sin transmisión de propiedad","Se usan, pero no se poseen."]]}
+ ],
+ links:[["Producto básico","Producto real"],["Producto real","Producto aumentado"],["Nombre y logotipo","Requisitos del nombre"],["Funciones del envase","Nombre y logotipo"],["Amplitud","Profundidad"],["Tangibilidad","Intangibilidad"],["Profundidad","Alargar la línea"]]},
+
+{n:6,title:"El precio",short:"Precio",hue:50,bloque:"Bloque III · El marketing mix",
+ core:"Cantidad de dinero (y otros sacrificios) que el cliente entrega a cambio del producto. Es la única variable del mix que genera ingresos.",
+ secs:[
+ {t:"Características del precio",r:"6.1.1",d:"Por qué el precio es una variable singular del marketing mix.",c:[
+  ["Instrumento a corto plazo","La variable más flexible y rápida de modificar."],
+  ["Arma competitiva","Muy poderosa, sobre todo con productos poco diferenciados."],
+  ["Genera ingresos","El resto de instrumentos supone costes."],
+  ["Efecto psicológico","Influye en la percepción de calidad; a veces es la única información."]]},
+ {t:"Factores en la fijación",r:"6.1.2",d:"Elementos que delimitan el precio posible.",c:[
+  ["Costes","Marcan el límite inferior del precio."],
+  ["Mercado y demanda","El valor percibido marca el límite superior."],
+  ["Competencia","Costes, precios, oferta y reacción de los rivales."],
+  ["Coherencia con el mix","El precio debe encajar con producto, distribución y comunicación."],
+  ["Organización y entorno","Quién decide el precio y circunstancias externas (legales, económicas)."]]},
+ {t:"Métodos de fijación",r:"6.2",d:"Procedimientos para calcular el precio.",c:[
+  ["Coste más margen","PV = coste total unitario + margen."],
+  ["Beneficio objetivo","Precio que permite lograr un beneficio fijado; usa el umbral de rentabilidad."],
+  ["Valor percibido","Precio según la importancia que el cliente da a cada atributo."],
+  ["Nivel actual de precios","Escenarios ante los precios y reacciones de la competencia."],
+  ["Licitación","Oferta en concurso según lo que se espera que ofrezcan los rivales."]]},
+ {t:"Estrategias diferenciales",r:"6.3.1",d:"Explotar la heterogeneidad de los consumidores.",c:[
+  ["Precios variables","Flexibilidad en cuantía y condiciones."],
+  ["Descuentos","Por cantidad, pronto pago, ofertas, rebajas o segundo mercado."],
+  ["Precios profesionales y éticos","Tarifas estandarizadas o según el fin social."]]},
+ {t:"Productos nuevos",r:"6.3.2",d:"Precio de lanzamiento.",c:[
+  ["Penetración","Precio bajo para ganar cuota rápidamente."],
+  ["Desnatado","Precio alto que se reduce gradualmente; productos innovadores y difíciles de imitar."]]},
+ {t:"Líneas de producto",r:"6.3.3",d:"Precios pensando en el conjunto de la línea.",c:[
+  ["Líder de pérdidas","Productos sin margen que atraen clientes."],
+  ["Precio del paquete","Precio conjunto inferior a la suma de las partes."],
+  ["Precio en dos partes","Cuota fija más parte variable."],
+  ["Precio único","Mismo precio para todos los productos."]]},
+ {t:"Precios psicológicos",r:"6.3.4",d:"Precios que juegan con la percepción del consumidor.",c:[
+  ["Precio habitual","Asociado a una cifra redonda o costumbre."],
+  ["Precio de prestigio","Alto para transmitir calidad y estatus."],
+  ["Precio impar","Terminaciones que sugieren precio más bajo."]]},
+ {t:"Precios geográficos",r:"6.3.5",d:"Según la localización del cliente.",c:[
+  ["LAB (libre a bordo)","Precio en origen; el transporte lo paga el cliente."],
+  ["Entrega uniforme","Mismo precio en cualquier lugar de consumo."],
+  ["Precio por zonas","Precio distinto por zona geográfica."]]}
+ ],
+ links:[["Costes","Coste más margen"],["Mercado y demanda","Valor percibido"],["Competencia","Nivel actual de precios"],["Efecto psicológico","Precio de prestigio"],["Arma competitiva","Penetración"],["Coste más margen","Beneficio objetivo"]]},
+
+{n:7,title:"La distribución",short:"Distribución",hue:120,bloque:"Bloque III · El marketing mix",
+ core:"Poner el producto a disposición del consumidor en la cantidad, el lugar y el momento que lo necesita.",
+ secs:[
+ {t:"Función de distribución",r:"7.1.1",d:"Utilidades que crea la distribución y decisiones que implica.",c:[
+  ["Utilidad de tiempo","El producto, en el momento en que se necesita."],
+  ["Utilidad de lugar","Suficientes puntos de venta cerca del consumidor."],
+  ["Utilidad de posesión","Entrega para el uso o consumo."],
+  ["Decisiones de distribución","Canal, puntos de venta, logística y relaciones del canal."]]},
+ {t:"Canal e intermediarios",r:"7.1.2",d:"Camino que sigue el producto del productor al consumidor.",c:[
+  ["¿Por qué intermediarios?","Contactos, experiencia, surtido y menos transacciones."],
+  ["Información y negociación","Recogen datos del mercado y negocian arriba y abajo del canal."],
+  ["Financiación y riesgo","Invierten fondos y asumen riesgos."],
+  ["Ajuste y distribución física","Adaptan pedidos, almacenan y transportan."],
+  ["Propiedad y servicios","Transfieren la propiedad y añaden entrega, instalación o reparación."]]},
+ {t:"Estructura del canal",r:"7.2.1",d:"Longitud (vertical) y cobertura (horizontal) del canal.",c:[
+  ["Canal directo","Del fabricante al consumidor."],
+  ["Canal corto","Un intermediario (minorista)."],
+  ["Canal largo","Mayorista y minorista."],
+  ["Distribución intensiva","Máximo número de puntos de venta."],
+  ["Distribución selectiva","Puntos de venta seleccionados."],
+  ["Distribución exclusiva","Mínimo de puntos, con exclusividad."]]},
+ {t:"Diseño y gestión del canal",r:"7.2.2–7.2.3",d:"Cómo se configura y administra el canal.",c:[
+  ["Factores de diseño","Entorno, competencia, consumidores y producto."],
+  ["Selección","Experiencia, líneas, crecimiento, cooperación y reputación."],
+  ["Formación y motivación","Capacitar e incentivar a los miembros del canal."],
+  ["Evaluación y modificación","Medir su desempeño y revisar los acuerdos."]]},
+ {t:"Mayoristas",r:"7.3.1",d:"Intermediarios que venden a otros intermediarios o empresas.",c:[
+  ["Independiente y central de compras","Según la vinculación de propiedad."],
+  ["Origen y destino","Según su localización: zonas de producción o de consumo."],
+  ["Servicio completo o limitado","De funciones completas al cash & carry."]]},
+ {t:"Minoristas",r:"7.3.2",d:"Intermediarios que venden al consumidor final.",c:[
+  ["Asociacionismo","Cadenas voluntarias, cooperativas, franquicias, sucursalistas."],
+  ["Formatos comerciales","Tienda especializada, category killer, super, hiper, gran almacén, descuento."],
+  ["Localización","Centros y galerías comerciales, calles comerciales y mercados."],
+  ["Venta sin tienda","Correo, catálogo, teléfono, TV, online, automática, puerta a puerta, multinivel."]]},
+ {t:"Distribución física",r:"7.4",d:"Logística: equilibrio entre servicio al cliente y coste total.",c:[
+  ["Procesamiento de pedidos","Solvencia, preparación y registro de inventario."],
+  ["Almacenamiento","Recepción, clasificación, conservación y expedición."],
+  ["Gestión de existencias","Cuándo y cuánto pedir."],
+  ["Transporte","Elección del medio para mover las mercancías."]]}
+ ],
+ links:[["Canal directo","Canal corto"],["Canal corto","Canal largo"],["Distribución intensiva","Distribución selectiva"],["Distribución selectiva","Distribución exclusiva"],["Ajuste y distribución física","Almacenamiento"],["Utilidad de lugar","Distribución intensiva"],["Selección","Formación y motivación"],["Formación y motivación","Evaluación y modificación"]]},
+
+{n:8,title:"La comunicación",short:"Comunicación",hue:300,bloque:"Bloque III · El marketing mix",
+ core:"Transmitir información de la empresa a su mercado para informar, persuadir y recordar, combinando de forma integrada sus distintos instrumentos.",
+ secs:[
+ {t:"Concepto y mix de comunicación",r:"8.1",d:"Fines, proceso e instrumentos de la comunicación comercial.",c:[
+  ["Fines","Informar, persuadir y recordar."],
+  ["Proceso de comunicación","Emisor, codificación, mensaje, medio, decodificación, receptor, respuesta y ruido."],
+  ["Factores del mix","Recursos, tipo de producto, estrategia push/pull, etapa de compra y ciclo de vida."]]},
+ {t:"Publicidad",r:"8.2",d:"Comunicación impersonal y pagada a través de medios masivos por un anunciante identificado.",c:[
+  ["Objetivos publicitarios","Informar, persuadir o recordar."],
+  ["Presupuesto","Arbitrario, % sobre ventas, competencia, lo que se pueda, histórico u objetivos y tareas."],
+  ["Estrategia creativa","Briefing, mensaje, boceto y original."],
+  ["Estrategia de difusión","Medios y soportes: cobertura, frecuencia, GRP y coste por mil."],
+  ["Evaluación de la eficacia","Pretest y postest: recuerdo, atención y compra."],
+  ["Selección de la agencia","Elegir el socio que desarrolla la campaña."]]},
+ {t:"Promoción de ventas",r:"8.3",d:"Incentivos a corto plazo para estimular la compra o la venta.",c:[
+  ["Al consumidor","Muestras, cupones, reembolsos, premios, regalos, fidelidad y PLV."],
+  ["Al canal","Descuentos, bonificaciones y producto gratis."],
+  ["Al equipo de ventas","Ferias, convenciones y concursos."]]},
+ {t:"Relaciones públicas",r:"8.4",d:"Actividades para crear y mantener una buena imagen ante los públicos.",c:[
+  ["Públicos","Externos (clientes, medios, comunidad) e internos (empleados, directivos)."],
+  ["Instrumentos de RR. PP.","Publicaciones, eventos, patrocinios, noticias, servicio público e identidad."]]},
+ {t:"Venta personal",r:"8.5",d:"Comunicación oral e interactiva, cara a cara, con el cliente.",c:[
+  ["Funciones de la venta","Buscar clientes, vender a los actuales y generar información."],
+  ["Organización del equipo","Por territorio, por producto o por cliente."],
+  ["Proceso de venta","Prospección, preparación, acercamiento, presentación, objeciones, cierre y seguimiento."]]},
+ {t:"Marketing directo",r:"8.6",d:"Comunicación directa con clientes concretos para obtener una respuesta inmediata.",c:[
+  ["Correo y catálogo","Envíos postales y catálogos."],
+  ["Telemarketing y televenta","Teléfono y televisión."],
+  ["Venta online","Ordenador e internet."],
+  ["Venta multinivel","Redes de distribuidores independientes."]]}
+ ],
+ links:[["Fines","Objetivos publicitarios"],["Estrategia creativa","Estrategia de difusión"],["Estrategia de difusión","Evaluación de la eficacia"],["Al canal","Factores del mix"],["Funciones de la venta","Proceso de venta"],["Públicos","Instrumentos de RR. PP."]]}
+];
+
+
+const ROMAN=["I","II","III","IV","V","VI","VII","VIII"];
+/* ================= 3D vector helpers ================= */
+const V=(x,y,z)=>({x,y,z}),add=(a,b)=>V(a.x+b.x,a.y+b.y,a.z+b.z),sub=(a,b)=>V(a.x-b.x,a.y-b.y,a.z-b.z),mul=(a,s)=>V(a.x*s,a.y*s,a.z*s),
+dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,cross=(a,b)=>V(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x),len=a=>Math.hypot(a.x,a.y,a.z),nrm=a=>mul(a,1/(len(a)||1));
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+
+/* ================= build 3D graph per tema ================= */
+const R1=540;
+function buildGraph(T){
+ const R=rng(T.n*97+13),nodes=[],edges=[],byLabel={};
+ const ctr={id:"c",kind:"ctr",label:T.title,desc:T.core,ref:"Capítulo "+T.n,p:V(0,0,0),dir:V(0,0,1)};nodes.push(ctr);byLabel[T.title]=ctr;
+ const S=T.secs.length;
+ T.secs.forEach((s,i)=>{
+  const th=2*Math.PI*i/S+T.n*.37,yy=(i%2?.34:-.3)+(R()-.5)*.12;
+  const dir=nrm(V(Math.cos(th),yy,Math.sin(th)));
+  const sn={id:"s"+i,kind:"sec",label:s.t,desc:s.d,ref:s.r,p:mul(dir,R1*(0.92+R()*.16)),dir,sec:i,children:[]};
+  nodes.push(sn);byLabel[s.t]=sn;edges.push({a:ctr,b:sn,t:"tree"});
+  const a=Math.abs(dir.y)<.9?V(0,1,0):V(1,0,0),u=nrm(cross(dir,a)),v=cross(dir,u);
+  const k=s.c.length;
+  s.c.forEach((c,j)=>{
+   const th2=2*Math.PI*j/k+R()*.4,rr=118+(j%2)*48+R()*20,out=60+R()*90;
+   const p=add(add(sn.p,mul(dir,out)),add(mul(u,Math.cos(th2)*rr),mul(v,Math.sin(th2)*rr)));
+   const cn={id:"s"+i+"c"+j,kind:"con",label:c[0],desc:c[1],ref:s.r,p,parent:sn,sec:i,dir};
+   nodes.push(cn);sn.children.push(cn);byLabel[c[0]]=cn;edges.push({a:sn,b:cn,t:"tree"});
+  });
+ });
+ (T.links||[]).forEach(([p,q])=>{if(byLabel[p]&&byLabel[q])edges.push({a:byLabel[p],b:byLabel[q],t:"x"})});
+ nodes.forEach(n=>{n.hue=T.hue;n.tn=T.n;n.lid=n.id;n.nb=new Set();n.tw=R()*6.28;n.ts=.6+R()*1.6;n.delay=n.kind==="ctr"?0:n.kind==="sec"?.25+n.sec*.12:.9+n.sec*.12+R()*.5});
+ edges.forEach(e=>{e.a.nb.add(e.b);e.b.nb.add(e.a)});
+ const order=[ctr];T.secs.forEach(s=>{const sn=byLabel[s.t];order.push(sn,...sn.children)});
+ let Rg=0;nodes.forEach(n=>Rg=Math.max(Rg,len(n.p)));
+ return {nodes,edges,order,T,Rg};
+}
+const GRAPHS=TEMAS.map(buildGraph);
+const BRIDGES=[
+[1,"Necesidad",4,"Reconocimiento de la necesidad"],[1,"Mercado e industria",3,"Concepto de mercado"],[1,"Gestión de marketing",2,"Marketing mix"],
+[1,"Producto",5,"Concepto de producto"],[1,"Satisfacción",4,"Comportamiento poscompra"],[1,"Marketing de servicios",5,"Servicios"],
+[1,"Relación",2,"Objetivos de relaciones"],[1,"Expectativas de valor",6,"Valor percibido"],[2,"Selección del público objetivo",3,"Público objetivo"],
+[2,"Especialista",3,"Marketing concentrado"],[2,"Análisis externo",4,"Estímulos del entorno"],[2,"Diferenciación",3,"Posicionamiento"],
+[2,"Integración vertical",7,"Canal e intermediarios"],[2,"Liderazgo en costes",6,"Costes"],[2,"Retador",6,"Arma competitiva"],
+[2,"Marketing mix",5,"El producto"],[2,"Marketing mix",6,"El precio"],[2,"Marketing mix",7,"La distribución"],[2,"Marketing mix",8,"La comunicación"],
+[3,"Psicográficos",4,"Perfil psicográfico"],[3,"Demográficos",4,"Perfil sociodemográfico"],[3,"Según el comprador",4,"Compra organizacional"],
+[3,"Comunicar la posición",8,"Estrategia creativa"],[3,"Posicionamiento",5,"Decisiones de marca"],[4,"Estímulos de marketing",2,"Marketing mix"],
+[4,"Percepción",6,"Efecto psicológico"],[4,"Búsqueda de información",8,"Fines"],[5,"Funciones del envase",7,"Almacenamiento"],
+[5,"Alargar la línea",6,"Líneas de producto"],[5,"Bienes de conveniencia",7,"Distribución intensiva"],[5,"Bienes de especialidad",7,"Distribución exclusiva"],
+[6,"Descuentos",8,"Al consumidor"],[6,"Precio de prestigio",7,"Distribución exclusiva"],[7,"Venta sin tienda",8,"Marketing directo"],[7,"Formación y motivación",8,"Al canal"]];
+const findNode=(tn,l)=>GRAPHS[tn-1].nodes.find(n=>n.label===l);
+const BRM={};BRIDGES.forEach(([a,la,b,lb])=>{const A=findNode(a,la),B=findNode(b,lb);if(!A||!B){console.warn("bridge",la,lb);return}
+ (BRM[a+"|"+A.id]=BRM[a+"|"+A.id]||[]).push({tn:b,n:B});(BRM[b+"|"+B.id]=BRM[b+"|"+B.id]||[]).push({tn:a,n:A})});
+function buildGalaxy(){
+ const T={n:0,hue:45,title:"Fundamentos de marketing",short:"Galaxia",bloque:"Manual completo · Sapientia 74",
+  core:"Ciencia y filosofía del marketing y su aplicación en la empresa: tres bloques —concepto, fundamentos básicos y marketing mix— y ocho temas que configuran las partes de un plan de marketing."};
+ const nodes=[],edges=[],map=new Map();
+ const core={id:"g",lid:"core",tn:0,kind:"core",label:T.title,desc:T.core,ref:"Manual completo",p:V(0,0,0),hue:45,dir:V(0,0,1),delay:0,nb:new Set(),tw:1,ts:1};nodes.push(core);
+ const RG=3100,TP=[];for(let i=0;i<8;i++){const a=2*Math.PI*(i+.5)/8;TP.push(V(Math.cos(a)*RG,(i%2?1:-1)*220,Math.sin(a)*RG))}
+ const BL=[["Bloque I","Concepto de marketing",[0],"Introduce el concepto de marketing, su evolución histórica y el papel que juega hoy en la economía y en la empresa."],
+  ["Bloque II","Fundamentos básicos",[1,2,3],"Vertiente analítica del marketing: planificación, objetivos y estrategias, estudio del mercado y la demanda, y comportamiento del consumidor."],
+  ["Bloque III","El marketing mix",[4,5,6,7],"Instrumentos para llevar la estrategia a la práctica de forma integrada: las cuatro P —producto, precio, distribución y comunicación—."]];
+ const order=[core];
+ BL.forEach(([l,tt,ts,d],bi)=>{const av=nrm(ts.reduce((s,i)=>add(s,TP[i]),V(0,0,0)));
+  const bn={id:"b"+bi,lid:"blq"+bi,tn:0,kind:"blq",label:l+" · "+tt,desc:d,ref:l,p:add(mul(av,1150),V(0,(bi-1)*120,0)),hue:TEMAS[ts[0]].hue,dir:av,delay:.3+bi*.2,nb:new Set(),tw:bi*2,ts:1.2};
+  nodes.push(bn);edges.push({a:core,b:bn,t:"tree"});order.push(bn);
+  ts.forEach(i=>{const g=GRAPHS[i];g.nodes.forEach(n=>{const c={...n,id:"t"+i+":"+n.id,p:add(TP[i],mul(n.p,.56)),dir:n.kind==="ctr"?nrm(TP[i]):n.dir,nb:new Set(),delay:.7+i*.22+n.delay*.55,q:null};map.set(n,c);nodes.push(c)});
+   g.nodes.forEach(n=>{if(n.parent)map.get(n).parent=map.get(n.parent)});
+   g.edges.forEach(e=>edges.push({a:map.get(e.a),b:map.get(e.b),t:e.t}));
+   const tc=map.get(g.nodes[0]);edges.push({a:bn,b:tc,t:"tree"});order.push(tc)})});
+ Object.keys(BRM);BRIDGES.forEach(([a,la,b,lb])=>{const A=findNode(a,la),B=findNode(b,lb);if(A&&B)edges.push({a:map.get(A),b:map.get(B),t:"b"})});
+ edges.forEach(e=>{e.a.nb.add(e.b);e.b.nb.add(e.a)});
+ let Rg=0;nodes.forEach(n=>Rg=Math.max(Rg,len(n.p)));
+ return {nodes,edges,order,T,Rg:Rg*.92,galaxy:true};
+}
+GRAPHS.push(buildGalaxy());
+
+/* ================= deep sky (3D background) ================= */
+const BG=[];{const R=rng(7);for(let i=0;i<2600;i++){const u=R()*2-1,t=R()*6.283,r=Math.sqrt(1-u*u);const d=3600+R()*2500;
+ BG.push({p:V(Math.cos(t)*r*d,u*d,Math.sin(t)*r*d),m:Math.pow(R(),4)*2.2+.35,tw:R()*6.28,ts:.5+R()*2,c:R()<.18?Math.floor(R()*360):-1})}}
+const NEB=[];{const R=rng(31);for(let i=0;i<9;i++){const u=R()*1.4-.7,t=R()*6.283,r=Math.sqrt(1-u*u),d=2600+R()*1200;
+ NEB.push({p:V(Math.cos(t)*r*d,u*d,Math.sin(t)*r*d),s:1500+R()*1600,dh:(R()-.5)*120,a:.18+R()*.22})}}
+const DUST=[];{const R=rng(77);for(let i=0;i<260;i++){const u=R()*2-1,t=R()*6.283,r=Math.sqrt(1-u*u),d=200+R()*1100;
+ DUST.push({p:V(Math.cos(t)*r*d,u*d*.7,Math.sin(t)*r*d),m:R()*1.1+.3,tw:R()*6.28})}}
+
+/* ================= sprites ================= */
+const SPR={};
+function glow(h){if(SPR["g"+h])return SPR["g"+h];const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
+ const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.12,`hsla(${h},100%,88%,.9)`);
+ gr.addColorStop(.35,`hsla(${h},100%,68%,.32)`);gr.addColorStop(1,`hsla(${h},100%,60%,0)`);g.fillStyle=gr;g.fillRect(0,0,128,128);return SPR["g"+h]=c}
+function cloud(h){if(SPR["n"+h])return SPR["n"+h];const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");const R=rng(h+5);
+ for(let i=0;i<14;i++){const x=128+(R()-.5)*120,y=128+(R()-.5)*120,r=40+R()*80;const gr=g.createRadialGradient(x,y,0,x,y,r);
+  gr.addColorStop(0,`hsla(${h+(R()-.5)*40},85%,${55+R()*15}%,.22)`);gr.addColorStop(1,`hsla(${h},80%,50%,0)`);g.fillStyle=gr;g.fillRect(0,0,256,256)}
+ g.globalCompositeOperation="destination-in";const mk=g.createRadialGradient(128,128,0,128,128,128);mk.addColorStop(0,"#000");mk.addColorStop(.55,"rgba(0,0,0,.8)");mk.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=mk;g.fillRect(0,0,256,256);
+ return SPR["n"+h]=c}
+
+/* ================= canvas & camera ================= */
+const cv=document.getElementById("c"),ctx=cv.getContext("2d");let W,H,DPR,F,mob;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;mob=W<760;cv.width=W*DPR;cv.height=H*DPR;F=Math.min(W,H)*1.15}
+addEventListener("resize",resize);resize();
+const cam={yaw:.6,pitch:.25,dist:7000,t:V(0,0,0),ox:0,oy:0},camT={yaw:.6,pitch:.25,dist:1800,t:V(0,0,0),ox:0,oy:0};
+let basis;
+function updBasis(){const cp=Math.cos(cam.pitch);const off=V(cp*Math.sin(cam.yaw)*cam.dist,Math.sin(cam.pitch)*cam.dist,cp*Math.cos(cam.yaw)*cam.dist);
+ const pos=add(cam.t,off),f=nrm(mul(off,-1)),r=nrm(cross(f,V(0,1,0))),u=cross(r,f);basis={pos,f,r,u}}
+function proj(p){const d=sub(p,basis.pos),z=dot(d,basis.f);if(z<5)return null;const s=F/z;
+ return{x:W/2+cam.ox+dot(d,basis.r)*s,y:H/2+cam.oy-dot(d,basis.u)*s,z,s}}
+function fitDist(){const g=G();const avail=mob?Math.min(W*(G().galaxy?.46:.6),(H-260)*.5):Math.min((W-(panelOpen()?760:420))*.5,(H-190)*.5);return g.Rg*1.08*F/Math.max(140,avail)}
+function screenOffset(){if(mob)return{ox:0,oy:panelOpen()?-H*.2:-10};return{ox:panelOpen()?-200:110,oy:20}}
+function fit(){const o=screenOffset();camT.t=V(0,0,0);camT.dist=fitDist();camT.ox=o.ox;camT.oy=o.oy;camT.pitch=G().galaxy?(mob?1:.82):mob?.62:Math.max(-.5,Math.min(.5,camT.pitch))}
+
+/* ================= state ================= */
+let cur=0,sel=null,hover=null,t0=performance.now(),autoRot=true,lastInt=0;const G=()=>GRAPHS[cur];
+let SEEN={};try{SEEN=JSON.parse(localStorage.getItem("dm-constel-seen")||"{}")}catch(e){}
+function markSeen(t,id){SEEN[t+"|"+id]=1;try{localStorage.setItem("dm-constel-seen",JSON.stringify(SEEN))}catch(e){}}
+const isSeen=(t,id)=>!!SEEN[t+"|"+id];
+function setHue(h){document.documentElement.style.setProperty("--h",h)}
+
+/* ================= render loop ================= */
+let shoot=null,PROJ=[];
+function frame(now){
+ const k=.075;cam.yaw+=(camT.yaw-cam.yaw)*k;cam.pitch+=(camT.pitch-cam.pitch)*k;cam.dist*=Math.pow(camT.dist/cam.dist,k*.9);
+ cam.t=add(cam.t,mul(sub(camT.t,cam.t),k));cam.ox+=(camT.ox-cam.ox)*k;cam.oy+=(camT.oy-cam.oy)*k;
+ if(autoRot&&!sel&&now-lastInt>2500)camT.yaw+=G().galaxy?.0011:.0016;
+ updBasis();const T=G().T,hue=T.hue,tt=now/1000,el=(now-t0)/1000;
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+ // nebulae
+ ctx.globalCompositeOperation="lighter";
+ for(const n of NEB){const q=proj(n.p);if(!q)continue;const s=n.s*q.s;if(s<20)continue;ctx.globalAlpha=n.a;ctx.drawImage(cloud(Math.round(hue+n.dh)),q.x-s/2,q.y-s/2,s,s)}
+ // distant stars
+ for(const b of BG){const q=proj(b.p);if(!q||q.x<-5||q.x>W+5||q.y<-5||q.y>H+5)continue;const tw=.55+.45*Math.sin(b.tw+tt*b.ts);
+  ctx.globalAlpha=Math.min(1,.25+tw*.75*(b.m/2));ctx.fillStyle=b.c<0?"#fff":`hsl(${b.c},80%,85%)`;const r=b.m*.75;
+  if(r<.9)ctx.fillRect(q.x,q.y,r*1.6,r*1.6);else{ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill()}}
+ // near dust (parallax)
+ for(const d of DUST){const q=proj(d.p);if(!q)continue;ctx.globalAlpha=Math.min(.6,.15+.4*Math.abs(Math.sin(d.tw+tt*.7)))*Math.min(1,q.s*3);
+  ctx.fillStyle=`hsl(${hue},70%,85%)`;ctx.beginPath();ctx.arc(q.x,q.y,Math.min(2.4,d.m*q.s*2.2),0,7);ctx.fill()}
+ ctx.globalCompositeOperation="source-over";
+ // shooting star
+ if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.8,y:Math.random()*H*.45,vx:7+Math.random()*7,vy:2+Math.random()*3,l:1};
+ if(shoot){const g=ctx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*16,shoot.y-shoot.vy*16);g.addColorStop(0,`rgba(255,255,255,${shoot.l})`);g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.globalAlpha=1;ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-shoot.vx*16,shoot.y-shoot.vy*16);ctx.stroke();
+  shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.l-=.013;if(shoot.l<=0)shoot=null}
+ const g=G(),ref=F/cam.dist,dim=!!sel;
+ const hl=new Set();if(sel){hl.add(sel);sel.nb.forEach(m=>hl.add(m))}
+ // project nodes
+ PROJ=[];for(const n of g.nodes){const q=proj(n.p);n.q=q;if(!q)continue;
+  const ap=Math.max(0,Math.min(1,(el-n.delay)/.9));n.ap=ap*ap*(3-2*ap);
+  const rd=(q.z-cam.dist)/g.Rg;n.fog=Math.max(.18,Math.min(1,.92-rd*.45));PROJ.push(n)}
+ // edges
+ for(const e of g.edges){const a=e.a.q,b=e.b.q;if(!a||!b)continue;const on=sel&&(e.a===sel||e.b===sel);
+  const prog=Math.max(0,Math.min(1,(el-e.b.delay+.2)/1.1));if(prog<=0)continue;
+  let al=Math.min(e.a.fog,e.b.fog)*(e.t==="x"?.32:e.t==="b"?.55:.38);if(dim&&!on)al*=.35;if(on)al=.95;
+  const ex=a.x+(b.x-a.x)*prog,ey=a.y+(b.y-a.y)*prog;
+  const gr=ctx.createLinearGradient(a.x,a.y,ex,ey);const ha=e.t==="b"?45:e.a.hue+(e.t==="x"?40:0),hb=e.t==="b"?45:e.b.hue+(e.t==="x"?40:0);gr.addColorStop(0,`hsla(${ha},95%,${e.t==="b"?72:82}%,${al})`);gr.addColorStop(1,`hsla(${hb},95%,${e.t==="b"?72:90}%,${al*.85})`);
+  ctx.globalAlpha=1;ctx.strokeStyle=gr;ctx.lineWidth=on?2:e.t==="b"?1.4:e.t==="tree"&&e.b.kind!=="con"?1.3:1;ctx.setLineDash(e.t==="x"?[3,6]:e.t==="b"?[6,7]:[]);
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(ex,ey);ctx.stroke()}
+ ctx.setLineDash([]);
+ // nodes far → near
+ PROJ.sort((a,b)=>b.q.z-a.q.z);
+ const sc=n=>Math.max(.55,Math.min(2.6,n.q.s/ref));
+ for(const n of PROJ){const q=n.q,m=sc(n);let al=n.fog*n.ap;if(dim&&!hl.has(n))al*=.32;if(al<=.01)continue;
+  const tw=.78+.22*Math.sin(n.tw+tt*n.ts*1.6);
+  const nh=n.hue,gs=({core:240,ctr:g.galaxy?175:150,blq:95,sec:64,con:g.galaxy?22:30})[n.kind]*m*(n===sel?1.5:n===hover?1.25:1);
+  ctx.globalCompositeOperation="lighter";ctx.globalAlpha=al*tw;ctx.drawImage(glow(n.kind==="con"?nh+10:nh),q.x-gs/2,q.y-gs/2,gs,gs);
+  if(n.kind!=="con"){const L=gs*(n.kind==="core"?.75:n.kind==="ctr"?(g.galaxy?.42:.75):.62)*tw;ctx.strokeStyle=`hsla(${nh},100%,92%,${al*.55})`;ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(q.x-L,q.y);ctx.lineTo(q.x+L,q.y);ctx.moveTo(q.x,q.y-L);ctx.lineTo(q.x,q.y+L);ctx.stroke();
+   const L2=L*.38;ctx.beginPath();ctx.moveTo(q.x-L2,q.y-L2);ctx.lineTo(q.x+L2,q.y+L2);ctx.moveTo(q.x+L2,q.y-L2);ctx.lineTo(q.x-L2,q.y+L2);ctx.stroke()}
+  ctx.globalCompositeOperation="source-over";
+  const cr=({core:8.5,ctr:6.5,blq:4.6,sec:3.6,con:2.1})[n.kind]*Math.pow(m,.8);ctx.globalAlpha=Math.min(1,al*1.2);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(q.x,q.y,cr,0,7);ctx.fill();
+  if(isSeen(n.tn,n.lid)){ctx.strokeStyle=`hsla(${nh},90%,80%,${al*.7})`;ctx.lineWidth=1;ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(q.x,q.y,cr+5,0,7);ctx.stroke();ctx.setLineDash([])}
+  if(n===sel){ctx.strokeStyle=`hsla(${nh},100%,85%,.9)`;ctx.lineWidth=1.3;ctx.setLineDash([4,5]);ctx.lineDashOffset=-tt*12;ctx.beginPath();ctx.arc(q.x,q.y,cr+13+Math.sin(tt*3)*2,0,7);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0}
+  // labels
+  const big=n.kind==="ctr"||n.kind==="core"||(n.kind==="blq"&&(q.s>.3||hl.has(n)));
+  const showCon=g.galaxy?(big||hl.has(n)||n===hover||(n.kind==="sec"?q.s>.42:q.s>.78)):
+   (n.kind==="ctr")||(n.kind==="sec"&&(!mob||n.fog>.62||hl.has(n)))||hl.has(n)||n===hover||(m>(mob?1.3:1.12)&&n.fog>.55);
+  if(showCon&&n.ap>.3){let la=al;if(n.kind==="con"&&!hl.has(n)&&n!==hover&&!g.galaxy)la*=Math.min(1,(m-(mob?1.3:1.12))*3+.25);
+   if(la>.05)label(n,q,m,la,nh,cr)}
+ }
+ ctx.globalAlpha=1;requestAnimationFrame(frame)}
+function label(n,q,m,a,hue,cr){
+ ctx.globalAlpha=Math.min(1,a*1.15);ctx.textAlign="center";ctx.lineJoin="round";
+ const base=n.kind==="core"?(mob?20:26):n.kind==="ctr"?(mob?18:(G().galaxy?22:27)):n.kind==="blq"?(mob?14:18):n.kind==="sec"?(mob?13.5:16.5):(mob?11:12.5);
+ const px=Math.round(base*Math.max(.8,Math.min(1.7,Math.pow(m,.65))));
+ ctx.font=n.kind==="con"?`400 ${px}px Inter, sans-serif`:`700 ${px}px "Cormorant Garamond", Georgia, serif`;
+ const big=n.kind==="ctr"||n.kind==="core";const lines=big?wrap(n.label,mob?20:26):[n.label];
+ let y=q.y+cr+(big?22:n.kind==="sec"?16:12)+px*.6;
+ if(big){ctx.font=`600 ${Math.round(px*.42)}px Inter`;ctx.fillStyle=`hsl(${hue},85%,80%)`;ctx.fillText(n.kind==="core"?"M A N U A L   C O M P L E T O":"T E M A   "+ROMAN[n.tn-1].split("").join(" "),q.x,q.y-cr-26);ctx.font=`700 ${px}px "Cormorant Garamond", Georgia, serif`}
+ for(const l of lines){ctx.strokeStyle="rgba(3,4,12,.85)";ctx.lineWidth=4;ctx.strokeText(l,q.x,y);
+  ctx.fillStyle=n.kind==="con"?"#e3e8ff":n.kind==="sec"||n.kind==="blq"?`hsl(${hue},95%,90%)`:"#fff";ctx.fillText(l,q.x,y);y+=px*1.05}}
+function wrap(s,mx){const w=s.split(" "),o=[];let l="";w.forEach(x=>{if((l+" "+x).trim().length>mx){o.push(l.trim());l=x}else l+=" "+x});o.push(l.trim());return o}
+
+/* ================= interaction ================= */
+const P=new Map();let moved=false,pinch=null,downT=0;
+function interacting(){lastInt=performance.now()}
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;downT=performance.now();interacting();stopTour();cv.classList.add("drag");
+ if(P.size===2){const[a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),dist:camT.dist}}});
+cv.addEventListener("pointermove",e=>{
+ if(!P.has(e.pointerId)){const n=pick(e.clientX,e.clientY);if(n!==hover){hover=n;cv.classList.toggle("hover",!!n);
+  tip.style.opacity=n&&n.kind==="con"&&!(n.q&&n.q.s/(F/cam.dist)>.95)?1:0;if(n)tip.textContent=n.label}if(n){tip.style.left=e.clientX+"px";tip.style.top=e.clientY+"px"}return}
+ const p=P.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;P.set(e.pointerId,{x:e.clientX,y:e.clientY});interacting();
+ if(P.size===1&&moved){camT.yaw-=dx*.0055;camT.pitch=Math.max(-1.35,Math.min(1.35,camT.pitch+dy*.0045));}
+ if(P.size===2&&pinch){const[a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);camT.dist=clampD(pinch.dist*pinch.d/d)}});
+const up=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null;if(!P.size)cv.classList.remove("drag")};
+cv.addEventListener("pointerup",e=>{const wasMoved=moved;up(e);if(!wasMoved&&performance.now()-downT<500){const n=pick(e.clientX,e.clientY);if(n)select(n.id);else if(sel){closePanel()}}});
+cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{hover=null;tip.style.opacity=0});
+cv.addEventListener("wheel",e=>{e.preventDefault();interacting();camT.dist=clampD(camT.dist*Math.exp(e.deltaY*.0011))},{passive:false});
+function clampD(d){return Math.max(160,Math.min(6000,d))}
+function pick(x,y){let best=null,bd=1e9;for(const n of PROJ){if(!n.q||n.ap<.5)continue;const m=Math.max(.55,Math.min(2.6,n.q.s/(F/cam.dist)));
+ const r=Math.max(mob?20:14,({core:30,ctr:26,blq:20,sec:16,con:10})[n.kind]*m);const d=Math.hypot(n.q.x-x,n.q.y-y);if(d<r&&d-n.q.z*.002<bd){bd=d-n.q.z*.002;best=n}}return best}
+zin.onclick=()=>{interacting();camT.dist=clampD(camT.dist/1.45)};zout.onclick=()=>{interacting();camT.dist=clampD(camT.dist*1.45)};zfit.onclick=()=>{closePanel();fit()};
+rotBtn.onclick=()=>{autoRot=!autoRot;rotBtn.classList.toggle("on",autoRot)};rotBtn.classList.add("on");
+
+/* ================= select & panel ================= */
+const panel=document.getElementById("panel");const panelOpen=()=>panel.classList.contains("open");
+function nearAngle(a,ref){while(a-ref>Math.PI)a-=2*Math.PI;while(a-ref<-Math.PI)a+=2*Math.PI;return a}
+function select(id){const g=G(),n=g.nodes.find(x=>x.id===id);if(!n)return;sel=n;markSeen(n.tn,n.lid);updProg();
+ document.documentElement.style.setProperty("--h",n.hue);
+ pKind.textContent=(g.galaxy&&n.tn?`Tema ${ROMAN[n.tn-1]} · `:"")+({core:"Núcleo de la galaxia",blq:"Bloque del manual",ctr:g.galaxy?"constelación":`Tema ${ROMAN[n.tn-1]} · núcleo`,sec:"Constelación · sección",con:"Estrella · concepto"})[n.kind];
+ pTitle.textContent=n.label;
+ pRef.innerHTML=`<span>${/^[0-9]/.test(n.ref)?"Apdo. "+n.ref:n.ref}</span>`+(n.parent?`<span>${n.parent.label}</span>`:"");
+ pDesc.textContent=n.desc;
+ const nm=m=>(g.galaxy&&m.tn&&m.tn!==n.tn?`<b style="font-weight:600;opacity:.7">${ROMAN[m.tn-1]}</b> · `:"")+m.label;
+ const rel=[...n.nb],kids=rel.filter(m=>m.parent===n||(n.kind==="ctr"&&m.kind==="sec")||(n.kind==="blq"&&m.kind==="ctr")||(n.kind==="core"&&m.kind==="blq")),others=rel.filter(m=>!kids.includes(m));let h="";
+ if(kids.length)h+=`<div class="p-h">Estrellas de esta constelación · ${kids.length}</div><div class="chips">${kids.map(m=>`<span class="chip" data-id="${m.id}">${nm(m)}</span>`).join("")}</div>`;
+ if(others.length)h+=`<div class="p-h">Conectada con</div><div class="chips">${others.map(m=>`<span class="chip" data-id="${m.id}" style="--h:${m.hue}">${nm(m)}</span>`).join("")}</div>`;
+ const br=g.galaxy?[]:(BRM[n.tn+"|"+n.lid]||[]);
+ if(br.length)h+=`<div class="p-h">✦ Puentes con otros temas</div><div class="chips">${br.map(b=>`<span class="chip" data-t="${b.tn-1}" data-id="${b.n.id}" style="--h:${TEMAS[b.tn-1].hue}"><b style="font-weight:600;opacity:.75">Tema ${ROMAN[b.tn-1]}</b> · ${b.n.label}</span>`).join("")}</div>`;
+ pRel.innerHTML=h;pRel.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{stopTour();if(c.dataset.t)jump(+c.dataset.t,c.dataset.id);else select(c.dataset.id)});
+ {const oi=g.order.indexOf(n);pPos.textContent=oi<0?"":`${oi+1} / ${g.order.length}`}
+ panel.classList.add("open");document.body.classList.add("po");panel.scrollTop=0;
+ if(n.kind==="core"||(n.kind==="ctr"&&!g.galaxy)){fit();return}
+ const d=n.dir;camT.yaw=nearAngle(Math.atan2(d.x,d.z)+.5,cam.yaw);camT.pitch=Math.max(-.9,Math.min(.95,Math.asin(d.y)+.32));
+ camT.t=n.kind==="sec"?add(n.p,mul(n.dir,g.galaxy?40:60)):n.p;camT.dist=({blq:mob?4200:3400,ctr:mob?2300:1750,sec:g.galaxy?(mob?620:560):(mob?820:760),con:mob?470:430})[n.kind];
+ camT.ox=mob?0:-190;camT.oy=mob?-H*.2:10}
+function closePanel(){document.documentElement.style.setProperty("--h",G().T.hue);panel.classList.remove("open");document.body.classList.remove("po");sel=null;stopTour()}
+closeBtn.onclick=()=>{closePanel();fit()};
+function step(d){const g=G();const i=sel?g.order.indexOf(sel):-1;select(g.order[(i+d+g.order.length)%g.order.length].id)}
+prev.onclick=()=>{stopTour();step(-1)};next.onclick=()=>{stopTour();step(1)};
+addEventListener("keydown",e=>{if(overlay.classList.contains("open")){if(e.key==="Escape")closeOv();return}
+ if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);if(e.key==="Escape"){closePanel();fit()}});
+function updProg(){const g=G(),s=g.nodes.filter(n=>isSeen(n.tn,n.lid)).length;barI.style.width=(100*s/g.nodes.length)+"%";progT.textContent=`${s}/${g.nodes.length} estrellas exploradas`}
+
+/* ================= tour ================= */
+let tour=null;
+function stopTour(){if(tour){clearInterval(tour);tour=null;tourBtn.classList.remove("on")}}
+tourBtn.onclick=()=>{if(tour){stopTour();return}tourBtn.classList.add("on");if(!sel)select(G().order[0].id);else step(1);
+ tour=setInterval(()=>{const g=G();if(g.order.indexOf(sel)===g.order.length-1){stopTour();closePanel();fit();return}step(1)},4800)};
+
+/* ================= tabs ================= */
+function tabs(){const t=document.getElementById("tabs");t.innerHTML="";
+ TEMAS.forEach((T,i)=>{const b=document.createElement("button");b.className="tab"+(i===cur?" active":"");b.style.setProperty("--th",T.hue);
+  b.innerHTML=`<b>${ROMAN[i]}</b>${T.short}`;b.onclick=()=>go(i);t.appendChild(b)});
+ const b=document.createElement("button");b.className="tab"+(cur===8?" active":"");b.style.setProperty("--th",45);b.innerHTML=`<b>✦</b>Galaxia · manual completo`;b.onclick=()=>go(8);t.appendChild(b);
+ const a=t.children[cur];a&&a.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}
+function go(i,fromHash){stopTour();closePanel();cur=i;tabs();
+ const T=GRAPHS[i].T;setHue(T.hue);
+ if(i===8){hudBl.textContent=T.bloque;hudT.textContent="La galaxia de los Fundamentos de marketing";
+  hudP.textContent=`3 bloques · 8 temas · ${GRAPHS[8].nodes.length} estrellas · ${BRIDGES.length} puentes dorados entre temas.`}
+ else{hudBl.textContent=T.bloque;hudT.textContent=`${ROMAN[T.n-1]}. ${T.title}`;hudP.textContent=T.core}updProg();
+ t0=performance.now();cam.dist=Math.max(cam.dist,i===8?16000:4200);camT.yaw=cam.yaw+1.2;camT.pitch=.28;fit();
+ if(!fromHash)history.replaceState(null,"",i===8?"#galaxia":"#tema-"+(i+1))}
+function fromHash(){const m=location.hash.match(/tema-(\d)/);if(m&&+m[1]>=1&&+m[1]<=8)return +m[1]-1;if(location.hash==="#galaxia"||location.hash==="#manual-completo")return 8;return 0}
+addEventListener("hashchange",()=>{const i=fromHash();if(i!==cur)go(i,true)});
+
+/* ================= index & search ================= */
+const overlay=document.getElementById("overlay");
+function closeOv(){overlay.classList.remove("open")}
+ovClose.onclick=closeOv;
+idxBtn.onclick=()=>{overlay.classList.add("open");q.value="";drawIdx();setTimeout(()=>innerWidth>760&&q.focus(),50)};
+function jump(t,id){closeOv();if(t!==cur){go(t);setTimeout(()=>select(id),1200)}else select(id)}
+function drawIdx(){if(cur===8){ovBody.innerHTML=`<div class="p-h" style="margin-bottom:14px">La galaxia · 8 temas</div><div class="idx">`+TEMAS.map((T,i)=>`<section style="--h:${T.hue}"><h4 data-id="t${i}:c">${ROMAN[i]}. ${T.title}</h4><ul>${T.secs.map((s,j)=>`<li data-id="t${i}:s${j}">${s.t}</li>`).join("")}</ul></section>`).join("")+"</div>";
+ ovBody.querySelectorAll("[data-id]").forEach(x=>x.onclick=()=>{closeOv();select(x.dataset.id)});return}
+ const ii=cur,T=TEMAS[ii];
+ ovBody.innerHTML=`<div class="p-h" style="margin-bottom:14px">Índice del tema ${ROMAN[ii]} · ${T.title}</div><div class="idx">`+
+ T.secs.map((s,i)=>`<section><h4 data-id="s${i}">${s.t}<small>${s.r}</small></h4><ul>${s.c.map((c,j)=>`<li data-id="s${i}c${j}" class="${isSeen(T.n,"s"+i+"c"+j)?"seen":""}">${c[0]}</li>`).join("")}</ul></section>`).join("")+"</div>";
+ ovBody.querySelectorAll("[data-id]").forEach(x=>x.onclick=()=>jump(ii,x.dataset.id))}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+q.oninput=()=>{const v=norm(q.value.trim());if(!v){drawIdx();return}const out=[];
+ GRAPHS.forEach((g,t)=>g.nodes.forEach(n=>{if(n.kind==="ctr")return;const s=norm(n.label).includes(v)?2:norm(n.desc).includes(v)?1:0;if(s)out.push({t,n,s})}));
+ out.sort((a,b)=>b.s-a.s);
+ ovBody.innerHTML=out.length?`<div class="res">${out.slice(0,60).map(o=>`<div data-t="${o.t}" data-id="${o.n.id}" style="--th:${TEMAS[o.t].hue}"><b><em>Tema ${ROMAN[o.t]}</em>${o.n.label}</b><small>${o.n.desc}</small></div>`).join("")}</div>`:`<p style="color:var(--muted)">Sin resultados para «${q.value}».</p>`;
+ ovBody.querySelectorAll(".res div").forEach(x=>x.onclick=()=>jump(+x.dataset.t,x.dataset.id))};
+
+/* ================= start ================= */
+go(fromHash(),true);requestAnimationFrame(frame);
+setTimeout(()=>{hint.style.opacity=0},8000);
+</script>
+</body>
+</html>
