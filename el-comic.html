@@ -259,7 +259,13 @@ $('prev').onclick=function(){go(cur-1)};$('next').onclick=function(){go(cur+1)};
 $('rBack').onclick=close;
 $('rZoom').onclick=function(){toggleZoomAt(null)};
 $('rThumbs').onclick=function(){$('thumbs').classList.toggle('on');var tb=$('thumbs').querySelector('button.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})};
-$('rFull').onclick=function(){var el=document.documentElement;try{if(!document.fullscreenElement&&!document.webkitFullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){toast('Tu navegador no permite pantalla completa aquí')}};
+$('rFull').onclick=function(){var el=document.documentElement,d=document;
+var inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+function fb(){if(inFrame){var base=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://diegomonferrer.github.io/fundamentos-marketing/el-comic.html';var u=CHAP&&!/github\.io$/.test(location.hostname)?base+'#cap'+C[0].n:base+'#p'+(cur+1);var w=window.open(u,'_blank');if(!w)toast('Abre el cómic en una pestaña nueva para verlo a pantalla completa')}else{toast('Tu móvil no permite pantalla completa: gíralo en horizontal para verlo más grande')}}
+if(d.fullscreenElement||d.webkitFullscreenElement){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}return}
+var req=el.requestFullscreen||el.webkitRequestFullscreen,ok=d.fullscreenEnabled||d.webkitFullscreenEnabled;
+if(!req||!ok){fb();return}
+try{var pr=req.call(el);if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}};
 function help(){$('help').classList.add('on')}
 $('hHelp').onclick=help;$('rHelp').onclick=help;$('helpClose').onclick=function(){$('help').classList.remove('on')};
 $('help').onclick=function(e){if(e.target===this)this.classList.remove('on')};
