@@ -72,6 +72,18 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 /* reader */
 #reader{display:none;position:fixed;inset:0;z-index:40;background:#05070f;flex-direction:column}
 #reader.on{display:flex}
+#reader.imm{background:#000}
+#reader.imm .rh,#reader.imm .rf{display:none}
+#reader.imm .stage img.pg{max-width:100%;max-height:100%;border-radius:0;box-shadow:none}
+#reader.imm .stage.zoom img.pg{max-width:none;max-height:none}
+#reader.imm .nav{opacity:0;pointer-events:none;transition:opacity .25s}
+#reader.imm.ui .nav{opacity:1;pointer-events:auto}
+.immx{display:none;position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:6;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s}
+#reader.imm .immx{display:flex}
+#reader.imm.ui .immx{opacity:1;pointer-events:auto}
+.immx span{font-size:13px;color:#fff;background:rgba(15,23,42,.72);border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-variant-numeric:tabular-nums}
+.immx button{width:44px;height:44px;border-radius:50%;background:rgba(15,23,42,.72);border:1px solid var(--line);display:grid;place-items:center;color:#fff}
+.immx button svg{width:20px;height:20px}
 .rh{display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-bottom:1px solid var(--line);background:rgba(11,16,32,.95);flex:none}
 .rh .ch{min-width:0;flex:1}
 .rh .ch b{display:block;font-family:var(--c);font-weight:400;letter-spacing:.06em;font-size:18px;color:var(--y);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -147,6 +159,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
   <button class="nav l t" id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   <img class="pg" id="pg" alt="" draggable="false">
   <button class="nav r t" id="next" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="immx" id="immx"><span id="immN"></span><button id="immOut" aria-label="Salir de pantalla completa" title="Salir de pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button></div>
   <div class="end" id="end"><div class="box" id="endBox"></div></div>
  </div>
  <div class="rf">
@@ -217,12 +230,12 @@ function buildProg(){
  $('thumbs').querySelectorAll('button').forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
 }
 function open(i){$('reader').classList.add('on');document.body.style.overflow='hidden';go(i||0,true)}
-function close(){setZoom(false);$('reader').classList.remove('on');document.body.style.overflow='';$('end').classList.remove('on');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()}
+function close(){if(imm)exitImm();setZoom(false);$('reader').classList.remove('on');document.body.style.overflow='';$('end').classList.remove('on');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()}
 function go(i,instant){
  if(i<0)return;
  if(i>=P.length){showEnd();return}
  $('end').classList.remove('on');setZoom(false);
- var img=$('pg');cur=i;
+ var img=$('pg');cur=i;if(imm)immCnt();
  if(instant){img.src=P[i].src}else{img.classList.add('fade');setTimeout(function(){img.src=P[i].src;img.classList.remove('fade')},120)}
  var c=capOf(i);
  $('rCap').textContent=c?capLabel(c):'';
@@ -259,13 +272,23 @@ $('prev').onclick=function(){go(cur-1)};$('next').onclick=function(){go(cur+1)};
 $('rBack').onclick=close;
 $('rZoom').onclick=function(){toggleZoomAt(null)};
 $('rThumbs').onclick=function(){$('thumbs').classList.toggle('on');var tb=$('thumbs').querySelector('button.on');if(tb)tb.scrollIntoView({block:'nearest',inline:'center'})};
+var imm=false;
+function immUI(){var r=$('reader');r.classList.add('ui');clearTimeout(immUI._);immUI._=setTimeout(function(){r.classList.remove('ui')},2500)}
+function immCnt(){var n=$('immN');if(n)n.textContent=(cur+1)+' / '+P.length}
+function setImm(on){imm=on;var r=$('reader');r.classList.toggle('imm',on);if(on){setZoom(false);immCnt();immUI()}else{r.classList.remove('ui')}}
+function exitImm(){var d=document;setImm(false);if(d.fullscreenElement||d.webkitFullscreenElement){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}}
+function onFsChange(){var d=document;if(!d.fullscreenElement&&!d.webkitFullscreenElement&&imm&&enteredFs){enteredFs=false;setImm(false)}}
+var enteredFs=false;
+document.addEventListener('fullscreenchange',onFsChange);document.addEventListener('webkitfullscreenchange',onFsChange);
+$('immOut').onclick=function(e){e.stopPropagation();exitImm()};
+$('stage').addEventListener('click',function(e){if(!imm||e.target.closest('button'))return;immUI();var d=document,el=d.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;if(!d.fullscreenElement&&!d.webkitFullscreenElement&&req&&(d.fullscreenEnabled||d.webkitFullscreenEnabled)){try{var pr=req.call(el);enteredFs=true;if(pr&&pr.catch)pr.catch(function(){enteredFs=false})}catch(x){}}});
 $('rFull').onclick=function(){var el=document.documentElement,d=document;
-var inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
-function fb(){if(inFrame){var base=/github\.io$/.test(location.hostname)?location.href.split('#')[0]:'https://diegomonferrer.github.io/fundamentos-marketing/el-comic.html';var u=CHAP&&!/github\.io$/.test(location.hostname)?base+'#cap'+C[0].n:base+'#p'+(cur+1);var w=window.open(u,'_blank');if(!w)toast('Abre el cómic en una pestaña nueva para verlo a pantalla completa')}else{toast('Tu móvil no permite pantalla completa: gíralo en horizontal para verlo más grande')}}
-if(d.fullscreenElement||d.webkitFullscreenElement){try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}return}
-var req=el.requestFullscreen||el.webkitRequestFullscreen,ok=d.fullscreenEnabled||d.webkitFullscreenEnabled;
-if(!req||!ok){fb();return}
-try{var pr=req.call(el);if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}};
+ var inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+ var req=el.requestFullscreen||el.webkitRequestFullscreen,ok=req&&(d.fullscreenEnabled||d.webkitFullscreenEnabled);
+ if(inFrame&&!ok){var gh=/github\.io$/.test(location.hostname),base=gh?location.href.split('#')[0]:'https://diegomonferrer.github.io/fundamentos-marketing/el-comic.html';
+  var u=base+((CHAP&&!gh)?'#cap'+C[0].n:'#p'+(cur+1))+'f';if(!window.open(u,'_blank'))toast('Abre el cómic en una pestaña nueva para verlo a pantalla completa');return}
+ setImm(true);
+ if(ok){try{var pr=req.call(el);enteredFs=true;if(pr&&pr.catch)pr.catch(function(){enteredFs=false})}catch(e){enteredFs=false}}};
 function help(){$('help').classList.add('on')}
 $('hHelp').onclick=help;$('rHelp').onclick=help;$('helpClose').onclick=function(){$('help').classList.remove('on')};
 $('help').onclick=function(e){if(e.target===this)this.classList.remove('on')};
@@ -284,14 +307,14 @@ document.addEventListener('keydown',function(e){
  if(!$('reader').classList.contains('on'))return;
  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
- else if(e.key==='Escape'){if(zoom)setZoom(false);else close()}
+ else if(e.key==='Escape'){if(zoom)setZoom(false);else if(imm)exitImm();else close()}
  else if(e.key==='Home')go(0);else if(e.key==='End')go(P.length-1);
  else if(e.key==='z'||e.key==='+')toggleZoomAt(null);
 });
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
 buildProg();home();
-var m=(location.hash||'').match(/^#(p|cap)(\d+)$/);
-if(m){if(m[1]==='p')open(Math.min(P.length-1,Math.max(0,+m[2]-1)));else{var cc=C.filter(function(c){return c.n===+m[2]})[0];if(cc)open(cc.s)}}
+var m=(location.hash||'').match(/^#(p|cap)(\d+)(f?)$/);
+if(m){if(m[1]==='p')open(Math.min(P.length-1,Math.max(0,+m[2]-1)));else{var cc=C.filter(function(c){return c.n===+m[2]})[0];if(cc)open(cc.s)}if(m[3]){setImm(true);toast('Toca la página para ocultar también la barra del navegador')}}
 })();
 </script>
 </body>
