@@ -1,4 +1,4 @@
-/* Navegación en la misma pestaña entre las páginas de este repositorio.
+/* Brillo al pasar por encima de las tarjetas y navegación en la misma pestaña entre las páginas de este repositorio.
    Si una página está dentro de un marco muy alto (o este archivo falta), los enlaces se abren en una pestaña nueva, como antes. */
 (()=>{
  const B='https://diegomonferrer.github.io/fundamentos-marketing/',W='https://www.diegomonferrer.uji.es/docencia/';
@@ -25,4 +25,17 @@
   b.style.cssText='position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:45;background:#facc15;color:#111;border:3px solid #000;border-left:0;border-radius:0 12px 12px 0;box-shadow:3px 3px 0 #000;font:800 14px Inter,Arial,sans-serif;padding:11px 13px 11px 10px;cursor:pointer';if(mov){b.style.fontSize='20px';b.style.padding='8px 10px 8px 6px'};
   b.onclick=()=>history.back();document.body.append(b)};
  const ya=()=>{flechas();boton()};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ya):ya();
+ // brillo: la luz sigue al ratón sobre la tarjeta y el borde se enciende
+ const SEL='.stats>div,.box,.rcard,.vplay,.tema,.app,.game,.tile,.mode,.glass';
+ const st=document.createElement('style');st.textContent=`@media(hover:hover){:is(${SEL}){position:relative;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease!important}
+:is(${SEL}):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2;background:radial-gradient(260px circle at var(--bx,50%) var(--by,50%),rgba(255,240,150,.30),rgba(250,204,21,.10) 45%,transparent 72%);mix-blend-mode:screen}
+:is(${SEL}).brilla:after{opacity:1}
+:is(${SEL}).brilla{border-color:#facc15!important;box-shadow:0 0 0 2px #facc15,0 0 26px rgba(250,204,21,.55),0 0 60px rgba(250,204,21,.22)!important}
+:is(.stats>div,.tema,.app,.game,.tile,.rcard,.mode).brilla{transform:translateY(-5px) scale(1.012)!important}
+:is(.tema,.app,.game,.tile,.rcard).brilla img{filter:brightness(1.09) saturate(1.08)}}
+@media(prefers-reduced-motion:reduce){.brilla{transform:none!important}}`;document.head.append(st);
+ let ult=null;document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const c=e.target.closest?e.target.closest(SEL):null;
+  if(c!==ult){if(ult)ult.classList.remove('brilla');ult=c;if(c)c.classList.add('brilla')}
+  if(c){const r=c.getBoundingClientRect();c.style.setProperty('--bx',e.clientX-r.left+'px');c.style.setProperty('--by',e.clientY-r.top+'px')}},{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{if(ult)ult.classList.remove('brilla');ult=null});
 })();
