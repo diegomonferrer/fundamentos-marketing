@@ -32,7 +32,7 @@ button:hover,a.b:hover{background:#fde047}:focus-visible{outline:4px solid #1d4e
 @media(max-width:700px){.pin span{display:none}.pin{padding:4px;min-height:42px;min-width:42px;border-width:3px}.pin b{min-width:28px;height:28px;font-size:18px}#ttl p{font-size:13px}#card{left:10px;right:auto;width:calc(100% - 26px);top:auto;bottom:78px;max-height:56%;padding:14px;transform:translateY(140%)}#card h2{font-size:27px;margin:9px 0 4px}#card p{margin-bottom:10px}.foot{margin-top:11px;padding-top:11px}#sig,#bf{display:none}#top button{padding:6px 10px;font-size:14px}}
 @media(max-height:560px){#card{top:64px;max-height:calc(100% - 140px)}#ttl h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div id="app"><canvas id="cv" aria-label="Ciudad en 3D con un edificio por tema"></canvas><div id="spd"></div><div id="pins"></div>
+#card .acts .b:not(.main){font-size:14.6px;padding-left:12px;padding-right:12px}</style></head><body><div id="app"><canvas id="cv" aria-label="Ciudad en 3D con un edificio por tema"></canvas><div id="spd"></div><div id="pins"></div>
 <div id="ttl"><h1>Marketing City</h1><p>Elige un edificio y vuela hasta él</p></div>
 <div id="top"><button id="bh" type="button">Ayuda</button><button id="bf" type="button">Pantalla completa</button></div>
 <a id="sig" href="https://www.diegomonferrer.uji.es" target="_blank" rel="noopener">Diego Monferrer Tirado</a>
@@ -44,7 +44,7 @@ button:hover,a.b:hover{background:#fde047}:focus-visible{outline:4px solid #1d4e
 {
 const $=i=>document.getElementById(i),W='https://www.diegomonferrer.uji.es/docencia/',F=W+'fundamentos-de-marketing/',C='https://diegomonferrer.github.io/fundamentos-marketing/el-comic.html#cap',G='https://gemini.google.com/gem/',MF='https://www.diegomonferrer.uji.es/el-mundo-de-los-monfetoys';
 // i,j = manzana de la ciudad; el resto son los textos y enlaces de cada ficha
-const T=(n,i,j,c,t,s,q,y,g,ic)=>({k:'t'+n,n:''+n,i,j,c,t,s,q,tag:'Tema '+n,img:'t'+n+'.jpg',ic,main:['Abrir el kit de estudio',F+'kit-de-estudio-tema-'+n],l:[['Vídeo','https://youtu.be/'+y],['Cómic',C+n],['Galaxia','https://diegomonferrer.github.io/fundamentos-marketing/galaxia/index.html#tema-'+n],['Tutor del tema',G+g+'?usp=sharing']]});
+const T=(n,i,j,c,t,s,q,y,g,ic)=>({k:'t'+n,n:''+n,i,j,c,t,s,q,tag:'Tema '+n,img:'t'+n+'.jpg',ic,main:['Abrir el kit de estudio',F+'kit-de-estudio-tema-'+n],l:[['Vídeo','https://youtu.be/'+y],...(n<4?[['Manual','https://diegomonferrer.github.io/fundamentos-marketing/kits/tema-'+n+'.html#manual']]:[]),['Infografía','https://diegomonferrer.github.io/fundamentos-marketing/kits/tema-'+n+'.html#infografia'],['Transparencias','https://diegomonferrer.github.io/fundamentos-marketing/kits/tema-'+n+'.html#transparencias'],['Cómic',C+n],['Galaxia','https://diegomonferrer.github.io/fundamentos-marketing/galaxia/index.html#tema-'+n]]});
 const P=[
 T(1,-1,1,'#16a34a','El concepto de marketing','Concepto','¿Qué es realmente el marketing y por qué no es solo publicidad?','_wFQ82aAAnk','19qNw0UoyVdE-THskFXueDwtCYskoXxa6','cart'),
 T(2,-2,0,'#ea580c','La planificación comercial: el plan de marketing','Planificación','¿Cómo se pasa de una idea a un plan?','laSyHDzMv7k','1WYEG_XwBH3My3A-Ge_DkMMGOpXbTpj2E','compass'),
