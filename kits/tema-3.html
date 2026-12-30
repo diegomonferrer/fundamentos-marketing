@@ -1278,7 +1278,7 @@ R.inicio=el=>{const n=SECS.filter(s=>DONE[s[0]]).length,p=Math.round(100*n/SECS.
  el.innerHTML=`<div class="hero"><div>
   <div class="eyebrow">${KIT.bloque} · Tema ${KIT.roman}</div>
   <h1 class="big">${KIT.titleHTML}</h1>
-  <p class="lead">${SECS.length===15?"Quince":"Catorce"} recursos para dominar el tema ${KIT.tema}, organizados en cuatro fases: comprender, consolidar, practicar y superar retos. Síguelos en orden o entra directamente en el que necesites.</p>
+  <p class="lead">Quince recursos para dominar el tema ${KIT.tema}, organizados en cuatro fases: comprender, consolidar, practicar y superar retos. Síguelos en orden o entra directamente en el que necesites.</p>
   <div class="phases-mini">${PHASES.map((ph,i)=>`<span><b>${i+1}</b>${ph[0]}</span>`).join('<em>→</em>')}</div>
   <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="go('${next[0]}')">${n?"Continuar: "+next[1]:"Empezar por el vídeo"}</button><button class="btn ghost" onclick="go('diagnostico')">¿Qué sé ya? Diagnóstico</button></div>
  </div>
