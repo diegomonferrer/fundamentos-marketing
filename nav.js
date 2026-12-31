@@ -39,3 +39,6 @@
   if(c){const r=c.getBoundingClientRect();c.style.setProperty('--bx',e.clientX-r.left+'px');c.style.setProperty('--by',e.clientY-r.top+'px')}},{passive:true});
  document.documentElement.addEventListener('pointerleave',()=>{if(ult)ult.classList.remove('brilla');ult=null});
 })();
+
+/* La dirección de «Cómo citar» salta de línea dentro de su cuadro en el móvil */
+(()=>{const s=document.createElement('style');s.textContent='.cite span{min-width:0;max-width:100%;overflow-wrap:anywhere}';document.head.appendChild(s)})();
