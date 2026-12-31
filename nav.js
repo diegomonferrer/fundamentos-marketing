@@ -25,6 +25,8 @@
   b.style.cssText='position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:45;background:#facc15;color:#111;border:3px solid #000;border-left:0;border-radius:0 12px 12px 0;box-shadow:3px 3px 0 #000;font:800 14px Inter,Arial,sans-serif;padding:11px 13px 11px 10px;cursor:pointer';if(mov){b.style.fontSize='20px';b.style.padding='8px 10px 8px 6px'};
   b.onclick=()=>history.back();document.body.append(b)};
  const ya=()=>{flechas();boton()};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ya):ya();
+ // las dos portadas llevan su propia capa de efectos (vivo.js)
+ if(document.querySelector('.hero .cover,.hero .mosaic')){const v=document.createElement('script');v.src=B+'vivo.js?v=1';document.head.append(v);return}
  // brillo: la luz sigue al ratón sobre la tarjeta y el borde se enciende
  const SEL='.stats>div,.box,.rcard,.vplay,.tema,.app,.game,.tile,.mode,.glass';
  const st=document.createElement('style');st.textContent=`@media(hover:hover){:is(${SEL}){position:relative;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease!important}
