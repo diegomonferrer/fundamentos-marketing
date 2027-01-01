@@ -26,6 +26,8 @@
   b.onclick=()=>history.back();document.body.append(b)};
  const ya=()=>{flechas();boton()};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ya):ya();
  // las dos portadas llevan su propia capa de efectos (vivo.js)
+ // el interior de los kits, el cómic y la guía docente usa dentro.js
+ if(document.querySelector('#chipsNav,#reader,#tabs')){const v=document.createElement('script');v.src=B+'dentro.js?v=1';document.head.append(v);return}
  if(document.querySelector('.hero .cover,.hero .mosaic')){const v=document.createElement('script');v.src=B+'vivo.js?v=1';document.head.append(v);return}
  // brillo: la luz sigue al ratón sobre la tarjeta y el borde se enciende
  const SEL='.stats>div,.box,.rcard,.vplay,.tema,.app,.game,.tile,.mode,.glass';
