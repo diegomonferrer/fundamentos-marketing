@@ -46,3 +46,7 @@
 
 /* La dirección de «Cómo citar» salta de línea dentro de su cuadro en el móvil */
 (()=>{const s=document.createElement('style');s.textContent='.cite span{min-width:0;max-width:100%;overflow-wrap:anywhere}';document.head.appendChild(s)})();
+/* En los kits, el botón del libro completo abre el visor por el capítulo de ese tema. */
+(()=>{const k=location.pathname.match(/\/kits\/tema-([1-8])/);if(!k)return;
+ const pon=()=>document.querySelectorAll('a[href*="1mkYDFj6zQN86c0"]').forEach(a=>{a.href='https://diegomonferrer.github.io/fundamentos-marketing/manual/#cap'+k[1];a.dataset.nueva='';a.textContent='Leerlo pasando páginas ↗'});
+ pon();new MutationObserver(pon).observe(document.body,{childList:true,subtree:true})})();
